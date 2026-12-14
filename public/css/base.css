@@ -186,6 +186,10 @@ body {
     font-size: var(--fs-small);
 }
 
+.form__help {
+    font-size: var(--fs-small);
+}
+
 /* ======= CARTE ======== */
 .card {
     padding: var(--space-lg);

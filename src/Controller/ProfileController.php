@@ -5,8 +5,8 @@ namespace App\Controller;
 use App\Entity\Achievement;
 use App\Entity\Trophy;
 use App\Entity\User;
+use App\Exception\NotEnoughPointsException;
 use App\Model\TrophyStack;
-use App\Repository\ProjectRepository;
 use App\Repository\TrophyRepository;
 use App\Service\AchievementProgressService;
 use App\Service\TrophyDrawService;
@@ -56,6 +56,7 @@ final class ProfileController extends AbstractController
             'progressList' => $progressList,
             'claimedCount' => \count(array_filter($progressList, static fn ($p): bool => $p->claimed)),
             'maxShowcase' => self::MAX_SHOWCASE,
+            'pullCost' => TrophyDrawService::PULL_COST,
         ]);
     }
 
@@ -65,8 +66,6 @@ final class ProfileController extends AbstractController
         Achievement $achievement,
         #[CurrentUser] User $user,
         AchievementProgressService $progressService,
-        ProjectRepository $projectRepository,
-        TrophyDrawService $trophyDrawService,
         EntityManagerInterface $entityManager,
     ): Response {
         if (!$this->isCsrfTokenValid('claim-'.$achievement->getId(), $request->request->getString('_token'))) {
@@ -77,11 +76,26 @@ final class ProfileController extends AbstractController
             return $this->redirectWithError('Cet achievement n\'est pas encore débloqué, ou tu l\'as déjà réclamé.');
         }
 
-        // The rarity is weighted by the medal of the last completed project, as for a project trophy.
-        $medal = $projectRepository->findLastCompleted($user)?->getMedal();
+        $user->addAchievement($achievement)->addPoints($achievement->getPoints());
+        $entityManager->flush();
 
-        $user->addAchievement($achievement);
-        $userTrophy = $trophyDrawService->giveTrophy($user, $medal);
+        $this->addFlash('success', \sprintf('« %s » réclamé : +%d points.', $achievement->getName(), $achievement->getPoints()));
+
+        return $this->redirectToRoute('app_profile');
+    }
+
+    #[Route('/pull', name: 'app_profile_pull', methods: ['POST'])]
+    public function pull(Request $request, #[CurrentUser] User $user, TrophyDrawService $trophyDrawService, EntityManagerInterface $entityManager): Response
+    {
+        if (!$this->isCsrfTokenValid('pull', $request->request->getString('_token'))) {
+            return $this->redirectWithError('Le formulaire a expiré, réessaie.');
+        }
+
+        try {
+            $userTrophy = $trophyDrawService->pull($user);
+        } catch (NotEnoughPointsException $e) {
+            return $this->redirectWithError(\sprintf('Il te faut %d points pour un pull, tu en as %d.', $e->cost, $e->balance));
+        }
         $entityManager->flush();
 
         return $this->redirectToRoute('app_user_trophy_show', ['id' => $userTrophy->getId()]);

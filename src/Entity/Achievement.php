@@ -11,6 +11,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: AchievementRepository::class)]
 class Achievement
 {
+    public const POINTS = [10, 25, 50];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -33,6 +35,12 @@ class Achievement
     #[Assert\NotNull]
     #[Assert\Positive]
     private ?int $goal = null;
+
+    // Points given by the claim, by difficulty. The user spends them on pulls.
+    #[ORM\Column]
+    #[Assert\NotNull]
+    #[Assert\Choice(choices: self::POINTS, message: 'Choisis 10, 25 ou 50 points.')]
+    private ?int $points = null;
 
     public function __toString(): string
     {
@@ -88,6 +96,18 @@ class Achievement
     public function setGoal(int $goal): static
     {
         $this->goal = $goal;
+
+        return $this;
+    }
+
+    public function getPoints(): ?int
+    {
+        return $this->points;
+    }
+
+    public function setPoints(int $points): static
+    {
+        $this->points = $points;
 
         return $this;
     }

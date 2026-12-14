@@ -16,7 +16,7 @@
             {% if userTrophy.project %}
                 Gagné en terminant « {{ userTrophy.project.name }} » le {{ userTrophy.obtainedAt|date('d.m.Y') }}
             {% else %}
-                Gagné grâce à un achievement le {{ userTrophy.obtainedAt|date('d.m.Y') }}
+                Obtenu avec un pull le {{ userTrophy.obtainedAt|date('d.m.Y') }}
             {% endif %}
         </p>
 

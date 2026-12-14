@@ -32,8 +32,8 @@ class Trophy
     #[Assert\Length(max: 50)]
     private ?string $title = null;
 
+    // File name in public/uploads/trophies. Set by the admin after the upload, so the form requires the file, not this field.
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank]
     private ?string $image = null;
 
     /**

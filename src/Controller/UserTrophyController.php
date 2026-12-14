@@ -17,7 +17,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 final class UserTrophyController extends AbstractController
 {
     /**
-     * Scratch page of a trophy, for the trophies given by an achievement and for the rusty trophies of the profile.
+     * Scratch page of a trophy, for the trophies of a pull and for the rusty trophies of the profile.
      */
     #[Route('/trophees/{id}', name: 'app_user_trophy_show', requirements: ['id' => '\d+'], methods: ['GET'])]
     public function show(UserTrophy $userTrophy, #[CurrentUser] User $user): Response

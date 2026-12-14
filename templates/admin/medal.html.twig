@@ -1,0 +1,26 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block table_head %}
+    <th>Couleur</th>
+    <th>Nom</th>
+    <th>Score minimum</th>
+    <th>Projets</th>
+{% endblock %}
+
+{% block table_rows %}
+    {% for medal in items %}
+        {% set projects = medal.projects|length %}
+        <tr>
+            <td><span class="table__swatch" style="background-color: {{ medal.color }}" title="{{ medal.color }}"></span></td>
+            <td>{{ medal.name }}</td>
+            <td>{{ medal.minScore }}</td>
+            <td>{{ projects }}</td>
+            {{ include('admin/_actions.html.twig', {
+                id: medal.id,
+                name: medal.name,
+                confirm: projects > 1 ? 'Les ' ~ projects ~ ' projets qui l\'ont obtenue la perdront.'
+                    : (projects == 1 ? 'Le projet qui l\'a obtenue la perdra.' : ''),
+            }) }}
+        </tr>
+    {% endfor %}
+{% endblock %}

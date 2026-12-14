@@ -1,0 +1,8 @@
+{# Edit and delete buttons of a row. Expects section, id, name, and confirm (the extra text of the confirmation, optional). #}
+<td class="table__actions">
+    <a href="{{ path('app_admin_' ~ section ~ '_edit', {id: id, _fragment: 'formulaire'}) }}" class="btn btn--ghost btn--small">Modifier</a>
+    <form action="{{ path('app_admin_' ~ section ~ '_delete', {id: id}) }}" method="post" data-confirm="Supprimer « {{ name }} » ?{{ confirm|default('') ? ' ' ~ confirm }}">
+        <input type="hidden" name="_token" value="{{ csrf_token('admin-delete-' ~ section ~ '-' ~ id) }}">
+        <button type="submit" class="btn btn--danger btn--small">Supprimer</button>
+    </form>
+</td>

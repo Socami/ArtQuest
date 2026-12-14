@@ -1,0 +1,24 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block table_head %}
+    <th>Nom</th>
+    <th>Type</th>
+    <th>Objectif</th>
+    <th>Points</th>
+{% endblock %}
+
+{% block table_rows %}
+    {% for achievement in items %}
+        <tr>
+            <td>{{ achievement.name }}</td>
+            <td>{{ achievement.type.label }}</td>
+            <td>{{ achievement.goal }}</td>
+            <td>{{ achievement.points }}</td>
+            {{ include('admin/_actions.html.twig', {
+                id: achievement.id,
+                name: achievement.name,
+                confirm: 'Les joueurs qui l\'ont réclamé gardent leurs points.',
+            }) }}
+        </tr>
+    {% endfor %}
+{% endblock %}

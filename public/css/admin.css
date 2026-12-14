@@ -62,6 +62,13 @@
     width: 2.5rem;
 }
 
+.table__swatch {
+    display: inline-block;
+    width: 1.5rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+}
+
 .table__actions {
     display: flex;
     justify-content: flex-end;

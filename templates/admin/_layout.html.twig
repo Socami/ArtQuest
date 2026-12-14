@@ -1,0 +1,65 @@
+{#
+    Shared page of the admin: tabs, list on the left, form on the right.
+    Each tab extends it and fills table_head and table_rows.
+    Variables: section, items, form, editing (the entity being edited, or null).
+#}
+{% extends 'base.html.twig' %}
+
+{% set tabs = {trophy: 'Trophées', achievement: 'Achievements', medal: 'Médailles'} %}
+
+{% block title %}Administration : {{ tabs[section] }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+{% endblock %}
+
+{% block body %}
+    {{ include('_partials/_topbar.html.twig') }}
+
+    <main class="container">
+        <h1 class="page-title">Administration</h1>
+
+        <nav class="admin-tabs">
+            {% for key, label in tabs %}
+                <a href="{{ path('app_admin_' ~ key ~ '_index') }}" class="admin-tabs__link{{ key == section ? ' is-active' }}"{{ key == section ? ' aria-current="page"' }}>{{ label }}</a>
+            {% endfor %}
+        </nav>
+
+        {{ include('_partials/_flashes.html.twig') }}
+
+        <div class="admin-layout">
+            <section class="admin-list card">
+                <h2 class="section-title">Liste ({{ items|length }})</h2>
+
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                {% block table_head %}{% endblock %}
+                                <th><span class="sr-only">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% block table_rows %}{% endblock %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="admin-form card" id="formulaire">
+                <h2 class="section-title">{{ editing ? 'Modifier « ' ~ editing ~ ' »' : 'Ajouter' }}</h2>
+
+                {{ form_start(form, {attr: {class: 'form'}}) }}
+                    {{ form_errors(form) }}
+                    {{ form_rest(form) }}
+
+                    <button type="submit" class="btn btn--primary btn--block">Enregistrer</button>
+                    {% if editing %}
+                        <a href="{{ path('app_admin_' ~ section ~ '_index') }}" class="btn btn--ghost btn--block">Annuler</a>
+                    {% endif %}
+                {{ form_end(form) }}
+            </section>
+        </div>
+    </main>
+{% endblock %}

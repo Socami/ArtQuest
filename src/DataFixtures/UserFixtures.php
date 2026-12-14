@@ -42,6 +42,8 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $manager->persist($admin);
 
         $joe = $this->createUser('joe', 'joe');
+        // Enough for one pull, to show it during the demo.
+        $joe->addPoints(30);
         $manager->persist($joe);
 
         // Completed project: 5 deliverables + 19 days between creation and deadline = score 24, so silver.

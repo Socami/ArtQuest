@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use App\Exception\NotEnoughPointsException;
 use App\Repository\UserRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -41,6 +42,11 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 50, unique: true, nullable: true)]
     private ?string $discordId = null;
+
+    // Earned by claiming achievements, spent on pulls.
+    #[ORM\Column]
+    #[Assert\PositiveOrZero]
+    private int $points = 0;
 
     /**
      * @var Collection<int, Project>
@@ -159,6 +165,28 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setDiscordId(?string $discordId): static
     {
         $this->discordId = $discordId;
+
+        return $this;
+    }
+
+    public function getPoints(): int
+    {
+        return $this->points;
+    }
+
+    public function addPoints(int $points): static
+    {
+        $this->points += $points;
+
+        return $this;
+    }
+
+    public function spendPoints(int $points): static
+    {
+        if ($points > $this->points) {
+            throw new NotEnoughPointsException($points, $this->points);
+        }
+        $this->points -= $points;
 
         return $this;
     }

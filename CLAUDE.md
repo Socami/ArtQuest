@@ -28,7 +28,14 @@ Un artiste crée des projets avec des catégories de livrables (images uniquemen
 | Or | 20 % | 40 % | 28 % | 12 % |
 
 3. L'utilisateur **gratte** le trophée tout de suite (page projet terminé, canvas JS) pour révéler sa rareté. La rareté est tirée **côté serveur** à la création de UserTrophy ; le grattage envoie un POST qui passe `revealed` à true.
-4. Les **achievements** atteints affichent un bouton « Claim » sur le profil. Claim = un trophée rouillé (pondéré par la médaille du dernier projet terminé) + grattage.
+4. Les **achievements** atteints affichent un bouton « Claim » sur le profil. Claim = des **points** (10, 25 ou 50 selon la difficulté, champ `points` de Achievement), ajoutés au solde de l'utilisateur.
+5. Sur le profil, le bouton **« Pull (30 points) »** retire 30 points et donne un trophée rouillé, puis renvoie vers la page de grattage. La rareté d'un pull ne dépend pas de la médaille :
+
+| Commun | Rare | Épique | Légendaire |
+|---|---|---|---|
+| 50 % | 30 % | 15 % | 5 % |
+
+Seule la fin d'un projet donne un trophée pondéré par la médaille (tableau du point 2).
 
 Règles :
 - Projet terminé = **verrouillé** (consultable et supprimable seulement).
@@ -38,12 +45,12 @@ Règles :
 - Les doublons de trophées sont possibles (afficher « ×2 »).
 
 ## Entités (8)
-- **User** : pseudo (unique, identifiant de connexion), password (nullable pour Discord), avatar (nullable), roles, discordId (nullable, bonus). Relations : OneToMany Project, OneToMany UserTrophy, ManyToMany Achievement (achievements claimés), ManyToOne Trophy `displayedTitleTrophy` (nullable, le titre affiché).
+- **User** : pseudo (unique, identifiant de connexion), password (nullable pour Discord), avatar (nullable), roles, discordId (nullable, bonus), points (solde, 0 par défaut). Relations : OneToMany Project, OneToMany UserTrophy, ManyToMany Achievement (achievements claimés), ManyToOne Trophy `displayedTitleTrophy` (nullable, le titre affiché).
 - **Project** : name, deadline (date), createdAt, completedAt (nullable). ManyToOne User (owner), ManyToOne Medal (nullable), OneToMany DeliverableCategory (cascade persist/remove, orphanRemoval).
 - **DeliverableCategory** : name, expectedCount (int ≥ 1). ManyToOne Project, OneToMany Deliverable (cascade remove).
 - **Deliverable** : imageFile (nom du fichier uploadé dans `public/uploads/`), uploadedAt. ManyToOne DeliverableCategory.
 - **Medal** : name, minScore, color. OneToMany Project.
-- **Achievement** : name, description, type (string ou enum PHP), goal (int).
+- **Achievement** : name, description, type (enum PHP `AchievementType`), goal (int), points (10, 25 ou 50).
 - **Trophy** : name, rarity (enum PHP : common, rare, epic, legendary), title, image. OneToMany UserTrophy.
 - **UserTrophy** : obtainedAt, revealed (bool), showcased (bool). ManyToOne User, ManyToOne Trophy, ManyToOne Project (nullable, le projet source).
 
@@ -51,20 +58,23 @@ Types d'achievement (pour le calcul de progression) : PROJECTS_COMPLETED, PROJEC
 
 ## Services et Voter
 - `MedalService` : calcule le score et attribue la médaille.
-- `TrophyDrawService` : tirage pondéré de la rareté, puis d'un trophée au hasard de cette rareté.
-- `AchievementProgressService` : calcule la progression (valeur / objectif) de chaque achievement pour un user, et dit s'il est claimable.
+- `TrophyDrawService` : tirage pondéré de la rareté, puis d'un trophée au hasard de cette rareté. `giveTrophy()` pour la fin d'un projet (poids selon la médaille), `pull()` pour un pull (retire `PULL_COST` = 30 points, poids fixes, lève `NotEnoughPointsException` si le solde ne suffit pas).
+- `AchievementProgressService` : calcule la progression (valeur / objectif) de chaque achievement pour un user, et dit s'il est claimable. Le Claim ajoute les points de l'achievement au solde.
 - `ProjectVoter` : VIEW, EDIT, DELETE, COMPLETE ; seul le propriétaire, EDIT refusé si le projet est terminé.
 - Admin : `ROLE_ADMIN` pour le CRUD de Trophy, Achievement et Medal (`access_control` sur `/admin`).
 
 ## Fixtures
 - 3 médailles : Bronze (0), Argent (10), Or (25).
-- 16 achievements : Premier coup de crayon (1 projet), Ça devient une habitude (5), Atelier en surchauffe (10), Touche-à-tout (projet de 3 catégories ou plus), Grand chantier (5 catégories ou plus), Série (10 livrables ou plus), Œuvre monumentale (25 ou plus), Minimaliste (2 livrables maximum), Mains actives (20 images au total), Machine à créer (100 images au total), Pile à l'heure (avant la deadline), En avance (7 jours ou plus avant), Marathon (30 jours ou plus), Doré (1 médaille d'or), Collectionneur d'or (3 médailles d'or), Chanceux (révéler un épique ou un légendaire).
+- 16 achievements, avec leurs points entre parenthèses :
+  - 10 points : Premier coup de crayon (1 projet), Touche-à-tout (projet de 3 catégories ou plus), Minimaliste (2 livrables maximum), Mains actives (20 images au total), Pile à l'heure (avant la deadline).
+  - 25 points : Ça devient une habitude (5 projets), Grand chantier (5 catégories ou plus), Série (10 livrables ou plus), En avance (7 jours ou plus avant), Marathon (30 jours ou plus), Doré (1 médaille d'or), Chanceux (révéler un épique ou un légendaire).
+  - 50 points : Atelier en surchauffe (10 projets), Œuvre monumentale (25 livrables ou plus), Machine à créer (100 images au total), Collectionneur d'or (3 médailles d'or).
 - 10 trophées (image placeholder, Joe dessinera les vraies) :
   - Commun : Crayon émoussé / Gribouilleur, Gomme fidèle / Perfectionniste, Tasse de café froid / Noctambule, Carnet de croquis / Esquisseur
   - Rare : Pinceau d'argent / Coloriste, Palette arc-en-ciel / Maître des couleurs, Tablette lumineuse / Artiste numérique
   - Épique : Chevalet de cristal / Virtuose, Muse endormie / Inspiré
   - Légendaire : Plume du phénix / Légende vivante
-- Un admin (`admin` / `admin`) et un user de démo (`joe` / `joe`) avec 2 ou 3 projets (un terminé).
+- Un admin (`admin` / `admin`) et un user de démo (`joe` / `joe`) avec 3 projets (un terminé) et 30 points, pour montrer un pull pendant la démo.
 
 ## Front
 Les pages HTML/CSS statiques sont dans `maquettes-html/`, à convertir en Twig (`base.html.twig` + un template par page) en gardant le CSS et le JS tels quels dans `public/css` et `public/js`.

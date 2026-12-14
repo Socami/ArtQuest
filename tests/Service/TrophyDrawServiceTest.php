@@ -4,7 +4,9 @@ namespace App\Tests\Service;
 
 use App\Entity\Medal;
 use App\Entity\Trophy;
+use App\Entity\User;
 use App\Enum\Rarity;
+use App\Exception\NotEnoughPointsException;
 use App\Repository\MedalRepository;
 use App\Repository\TrophyRepository;
 use App\Service\TrophyDrawService;
@@ -78,9 +80,51 @@ class TrophyDrawServiceTest extends TestCase
         $common = (new Trophy())->setName('Crayon émoussé')->setTitle('Gribouilleur')->setRarity(Rarity::Common)->setImage('a.svg');
         $service = $this->createService([$common]);
 
-        for ($i = 0; $i < 200; ++$i) {
-            $this->assertSame($common, $service->drawTrophy($this->gold));
+        $this->assertSame($common, $service->drawTrophy(Rarity::Legendary));
+        $this->assertSame($common, $service->drawTrophy(Rarity::Rare));
+    }
+
+    public function testPullFollowsItsOwnWeights(): void
+    {
+        $service = $this->createService([]);
+
+        $counts = array_fill_keys(['common', 'rare', 'epic', 'legendary'], 0);
+        for ($i = 0; $i < self::DRAWS; ++$i) {
+            ++$counts[$service->drawPullRarity()->value];
         }
+
+        foreach (['common' => 50, 'rare' => 30, 'epic' => 15, 'legendary' => 5] as $rarity => $percent) {
+            $this->assertEqualsWithDelta($percent, $counts[$rarity] * 100 / self::DRAWS, 1.5, $rarity);
+        }
+    }
+
+    public function testPullSpendsPointsAndGivesAHiddenTrophy(): void
+    {
+        $trophy = (new Trophy())->setName('Crayon émoussé')->setTitle('Gribouilleur')->setRarity(Rarity::Common)->setImage('a.svg');
+        $user = (new User())->setPseudo('joe')->addPoints(45);
+
+        $userTrophy = $this->createService([$trophy])->pull($user);
+
+        $this->assertSame(45 - TrophyDrawService::PULL_COST, $user->getPoints());
+        $this->assertSame($trophy, $userTrophy->getTrophy());
+        $this->assertFalse($userTrophy->isRevealed());
+        $this->assertNull($userTrophy->getProject());
+        $this->assertTrue($user->getUserTrophies()->contains($userTrophy));
+    }
+
+    public function testPullWithoutEnoughPointsGivesNothing(): void
+    {
+        $user = (new User())->setPseudo('joe')->addPoints(TrophyDrawService::PULL_COST - 1);
+
+        try {
+            $this->createService([])->pull($user);
+            $this->fail('The pull must be refused.');
+        } catch (NotEnoughPointsException $e) {
+            $this->assertSame(TrophyDrawService::PULL_COST, $e->cost);
+        }
+
+        $this->assertSame(TrophyDrawService::PULL_COST - 1, $user->getPoints());
+        $this->assertCount(0, $user->getUserTrophies());
     }
 
     /**

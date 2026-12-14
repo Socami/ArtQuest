@@ -36,6 +36,11 @@
     {{- parent() -}}
 {% endblock %}
 
+{% block form_help %}
+    {%- set help_attr = help_attr|merge({class: (help_attr.class|default('') ~ ' form__help text-muted')|trim}) -%}
+    {{- parent() -}}
+{% endblock %}
+
 {% block form_errors %}
     {%- for error in errors -%}
         <p class="form__error">{{ error.message }}</p>

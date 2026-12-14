@@ -1,6 +1,11 @@
 <header class="topbar">
     <a href="{{ path('app_project_index') }}" class="topbar__logo">{{ app_name }}</a>
     <nav class="topbar__nav">
+        {% if app.current_route starts with 'app_admin' %}
+            <a href="{{ path('app_project_index') }}" class="topbar__link">Retour au site</a>
+        {% elseif is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_admin') }}" class="topbar__link">Admin</a>
+        {% endif %}
         <a href="{{ path('app_logout') }}" class="topbar__link">Déconnexion</a>
         <a href="{{ path('app_profile') }}" class="avatar" aria-label="Mon profil">
             <img src="{{ app.user.avatar ? asset('uploads/avatars/' ~ app.user.avatar) : asset('img/avatar.svg') }}" alt="">

@@ -1,0 +1,28 @@
+{% extends 'admin/_layout.html.twig' %}
+
+{% block table_head %}
+    <th>Image</th>
+    <th>Nom</th>
+    <th>Rareté</th>
+    <th>Titre</th>
+    <th>Possédés</th>
+{% endblock %}
+
+{% block table_rows %}
+    {% for row in items %}
+        {% set trophy = row[0] %}
+        <tr>
+            <td><img class="table__thumb" src="{{ asset('uploads/trophies/' ~ trophy.image) }}" alt=""></td>
+            <td>{{ trophy.name }}</td>
+            <td><span class="rarity rarity--{{ trophy.rarity.value }}">{{ trophy.rarity.label }}</span></td>
+            <td>{{ trophy.title }}</td>
+            <td>{{ row.ownedCount }}</td>
+            {{ include('admin/_actions.html.twig', {
+                id: trophy.id,
+                name: trophy.name,
+                confirm: row.ownedCount > 1 ? 'Les ' ~ row.ownedCount ~ ' exemplaires possédés par les joueurs seront aussi supprimés.'
+                    : (row.ownedCount == 1 ? 'L\'exemplaire possédé par un joueur sera aussi supprimé.' : ''),
+            }) }}
+        </tr>
+    {% endfor %}
+{% endblock %}

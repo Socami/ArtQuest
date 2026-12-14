@@ -81,6 +81,25 @@
     color: var(--color-accent);
 }
 
+/* ======= POINTS ET PULL ======== */
+.pull {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.pull__balance strong {
+    color: var(--color-accent);
+    font-size: var(--fs-h3);
+}
+
+.pull__odds {
+    flex: 1;
+    font-size: var(--fs-small);
+}
+
 /* ======= TROPHÉES ======== */
 .trophies {
     display: grid;
