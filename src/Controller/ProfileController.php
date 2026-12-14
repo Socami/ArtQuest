@@ -6,6 +6,8 @@ use App\Entity\Achievement;
 use App\Entity\Trophy;
 use App\Entity\User;
 use App\Exception\NotEnoughPointsException;
+use App\Form\ChangePasswordType;
+use App\Form\ProfileType;
 use App\Model\TrophyStack;
 use App\Repository\TrophyRepository;
 use App\Service\AchievementProgressService;
@@ -15,6 +17,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -57,6 +60,45 @@ final class ProfileController extends AbstractController
             'claimedCount' => \count(array_filter($progressList, static fn ($p): bool => $p->claimed)),
             'maxShowcase' => self::MAX_SHOWCASE,
             'pullCost' => TrophyDrawService::PULL_COST,
+        ]);
+    }
+
+    #[Route('/modifier', name: 'app_profile_edit', methods: ['GET', 'POST'])]
+    public function edit(
+        Request $request,
+        #[CurrentUser] User $user,
+        EntityManagerInterface $entityManager,
+        UserPasswordHasherInterface $passwordHasher,
+        Security $security,
+    ): Response {
+        $profileForm = $this->createForm(ProfileType::class, $user);
+        $profileForm->handleRequest($request);
+
+        if ($profileForm->isSubmitted()) {
+            if ($profileForm->isValid()) {
+                $entityManager->flush();
+                $this->addFlash('success', 'Profil enregistré.');
+
+                return $this->loginAgainAndRedirect($security, $user);
+            }
+            // The form has already written the rejected values in the user, who is shown in the top bar.
+            $entityManager->refresh($user);
+        }
+
+        $passwordForm = $this->createForm(ChangePasswordType::class);
+        $passwordForm->handleRequest($request);
+
+        if ($passwordForm->isSubmitted() && $passwordForm->isValid()) {
+            $user->setPassword($passwordHasher->hashPassword($user, $passwordForm->get('newPassword')->getData()));
+            $entityManager->flush();
+            $this->addFlash('success', 'Mot de passe modifié.');
+
+            return $this->loginAgainAndRedirect($security, $user);
+        }
+
+        return $this->render('profile/edit.html.twig', [
+            'profileForm' => $profileForm,
+            'passwordForm' => $passwordForm,
         ]);
     }
 
@@ -174,6 +216,17 @@ final class ProfileController extends AbstractController
         $this->addFlash('success', 'Ton compte et tous tes projets ont été supprimés.');
 
         return $this->redirectToRoute('app_home');
+    }
+
+    /**
+     * Symfony logs the user out on the next request when their pseudo or password has changed:
+     * logging them in again updates the session.
+     */
+    private function loginAgainAndRedirect(Security $security, User $user): Response
+    {
+        $security->login($user, 'form_login', 'main');
+
+        return $this->redirectToRoute('app_profile');
     }
 
     private function redirectWithError(string $message): Response

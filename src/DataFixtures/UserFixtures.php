@@ -41,7 +41,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
         $admin = $this->createUser('admin', 'admin', ['ROLE_ADMIN']);
         $manager->persist($admin);
 
-        $joe = $this->createUser('joe', 'joe');
+        $joe = $this->createUser('joe', 'joe')->setAvatar('avatar-4.svg');
         // Enough for one pull, to show it during the demo.
         $joe->addPoints(30);
         $manager->persist($joe);

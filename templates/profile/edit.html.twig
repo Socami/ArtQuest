@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/account.css') }}">
+{% endblock %}
+
+{% block body %}
+    {{ include('_partials/_topbar.html.twig') }}
+
+    <main class="container">
+        <a href="{{ path('app_profile') }}" class="back-link">← Mon profil</a>
+        <h1 class="page-title">Modifier mon profil</h1>
+
+        {{ include('_partials/_flashes.html.twig') }}
+
+        <div class="account">
+            <section class="auth__card card">
+                <h2 class="auth__title">Profil</h2>
+
+                {{ form_start(profileForm, {attr: {class: 'form'}}) }}
+                    {{ form_errors(profileForm) }}
+                    {{ form_row(profileForm.pseudo) }}
+
+                    <fieldset class="form__group account__fieldset">
+                        <legend class="form__label">Avatar</legend>
+                        <div class="avatar-picker">
+                            {% for choice in profileForm.avatar %}
+                                <label class="avatar-picker__option">
+                                    {{ form_widget(choice, {attr: {class: 'sr-only'}}) }}
+                                    <img src="{{ asset('img/avatars/' ~ choice.vars.value) }}" alt="{{ choice.vars.label }}">
+                                </label>
+                            {% endfor %}
+                        </div>
+                        {{ form_errors(profileForm.avatar) }}
+                    </fieldset>
+
+                    <button type="submit" class="btn btn--primary btn--block">Enregistrer</button>
+                {{ form_end(profileForm) }}
+            </section>
+
+            <section class="auth__card card">
+                <h2 class="auth__title">Mot de passe</h2>
+
+                {{ form_start(passwordForm, {attr: {class: 'form'}}) }}
+                    {{ form_errors(passwordForm) }}
+                    {{ form_row(passwordForm.currentPassword) }}
+                    {{ form_row(passwordForm.newPassword) }}
+
+                    <button type="submit" class="btn btn--primary btn--block">Changer le mot de passe</button>
+                {{ form_end(passwordForm) }}
+            </section>
+        </div>
+    </main>
+{% endblock %}

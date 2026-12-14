@@ -45,7 +45,7 @@ Règles :
 - Les doublons de trophées sont possibles (afficher « ×2 »).
 
 ## Entités (8)
-- **User** : pseudo (unique, identifiant de connexion), password (nullable pour Discord), avatar (nullable), roles, discordId (nullable, bonus), points (solde, 0 par défaut). Relations : OneToMany Project, OneToMany UserTrophy, ManyToMany Achievement (achievements claimés), ManyToOne Trophy `displayedTitleTrophy` (nullable, le titre affiché).
+- **User** : pseudo (unique, identifiant de connexion), password (nullable pour Discord), avatar (nom de fichier parmi les 9 avatars prédéfinis `avatar-1.svg` à `avatar-9.svg` de `public/img/avatars/`, `avatar-1.svg` par défaut, validé par `User::AVATARS`), roles, discordId (nullable, bonus), points (solde, 0 par défaut). Relations : OneToMany Project, OneToMany UserTrophy, ManyToMany Achievement (achievements claimés), ManyToOne Trophy `displayedTitleTrophy` (nullable, le titre affiché).
 - **Project** : name, deadline (date), createdAt, completedAt (nullable). ManyToOne User (owner), ManyToOne Medal (nullable), OneToMany DeliverableCategory (cascade persist/remove, orphanRemoval).
 - **DeliverableCategory** : name, expectedCount (int ≥ 1). ManyToOne Project, OneToMany Deliverable (cascade remove).
 - **Deliverable** : imageFile (nom du fichier uploadé dans `public/uploads/`), uploadedAt. ManyToOne DeliverableCategory.
@@ -74,12 +74,14 @@ Types d'achievement (pour le calcul de progression) : PROJECTS_COMPLETED, PROJEC
   - Rare : Pinceau d'argent / Coloriste, Palette arc-en-ciel / Maître des couleurs, Tablette lumineuse / Artiste numérique
   - Épique : Chevalet de cristal / Virtuose, Muse endormie / Inspiré
   - Légendaire : Plume du phénix / Légende vivante
-- Un admin (`admin` / `admin`) et un user de démo (`joe` / `joe`) avec 3 projets (un terminé) et 30 points, pour montrer un pull pendant la démo.
+- Un admin (`admin` / `admin`, avatar 1) et un user de démo (`joe` / `joe`, avatar 4) avec 3 projets (un terminé) et 30 points, pour montrer un pull pendant la démo.
 
 ## Front
 Les pages HTML/CSS statiques sont dans `maquettes-html/`, à convertir en Twig (`base.html.twig` + un template par page) en gardant le CSS et le JS tels quels dans `public/css` et `public/js`.
 
-Pages : `index` (accueil visiteur et connecté), `connexion`, `inscription`, `projets`, `projet-nouveau` (formulaire avec CollectionType pour les catégories ; le JS ajoute et supprime les lignes), `projet` (galerie avec un carrousel par catégorie, upload), `projet-termine` (médaille + grattage), `profil`, `admin` (une mise en page générique pour les 3 entités).
+Pages : `index` (accueil visiteur et connecté), `connexion`, `inscription`, `projets`, `projet-nouveau` (formulaire avec CollectionType pour les catégories ; le JS ajoute et supprime les lignes), `projet` (galerie avec un carrousel par catégorie, upload), `projet-termine` (médaille + grattage), `profil`, `profil-modifier` (pas de maquette : reprend la carte des pages de connexion ; pseudo unique, avatar choisi dans une grille 3 × 3 entourée en orange, mot de passe avec l'ancien demandé et une confirmation), `admin` (une mise en page générique pour les 3 entités).
+
+Les 9 avatars de `public/img/avatars/` sont temporaires : Joe les remplacera par ses dessins, en gardant les mêmes noms de fichiers.
 
 **Règles CSS de Joe (à respecter)** : variables dans `variables.css`, reset dans `reset.css`, un fichier par page écrit dans l'ordre du HTML, découpé en sections avec un commentaire `/* ======= TITRE ======== */`, les `:hover` regroupés juste avant le responsive, le responsive tout à la fin.
 

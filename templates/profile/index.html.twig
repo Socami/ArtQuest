@@ -11,7 +11,6 @@
     {{ include('_partials/_topbar.html.twig') }}
 
     {% set user = app.user %}
-    {% set avatar = user.avatar ? asset('uploads/avatars/' ~ user.avatar) : asset('img/avatar.svg') %}
 
     <main class="container">
         <a href="{{ path('app_project_index') }}" class="back-link">← Mes projets</a>
@@ -21,7 +20,7 @@
         {# Carte d'identité #}
         <section class="profile-card card">
             <div class="profile-card__identity">
-                <img class="profile-card__avatar" src="{{ avatar }}" alt="">
+                <img class="profile-card__avatar" src="{{ asset('img/avatars/' ~ user.avatar) }}" alt="">
                 <div>
                     <h1 class="profile-card__name">{{ user.pseudo }}</h1>
                     <form action="{{ path('app_profile_title') }}" method="post" id="title-form">
@@ -37,6 +36,7 @@
                         </label>
                         <button type="submit" class="sr-only">Changer de titre</button>
                     </form>
+                    <a href="{{ path('app_profile_edit') }}" class="btn btn--ghost btn--small profile-card__edit">Modifier mon profil</a>
                 </div>
             </div>
 

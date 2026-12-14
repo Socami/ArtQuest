@@ -8,7 +8,7 @@
         {% endif %}
         <a href="{{ path('app_logout') }}" class="topbar__link">Déconnexion</a>
         <a href="{{ path('app_profile') }}" class="avatar" aria-label="Mon profil">
-            <img src="{{ app.user.avatar ? asset('uploads/avatars/' ~ app.user.avatar) : asset('img/avatar.svg') }}" alt="">
+            <img src="{{ asset('img/avatars/' ~ app.user.avatar) }}" alt="">
         </a>
     </nav>
 </header>

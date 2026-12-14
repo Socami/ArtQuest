@@ -40,6 +40,10 @@
     cursor: pointer;
 }
 
+.profile-card__edit {
+    margin-top: var(--space-sm);
+}
+
 /* ======= VITRINE ======== */
 .showcase {
     display: flex;

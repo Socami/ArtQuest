@@ -17,6 +17,13 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[UniqueEntity(fields: ['pseudo'], message: 'Ce pseudo est déjà pris.')]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
+    public const AVATARS = [
+        'avatar-1.svg', 'avatar-2.svg', 'avatar-3.svg',
+        'avatar-4.svg', 'avatar-5.svg', 'avatar-6.svg',
+        'avatar-7.svg', 'avatar-8.svg', 'avatar-9.svg',
+    ];
+    public const DEFAULT_AVATAR = 'avatar-1.svg';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -37,8 +44,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(nullable: true)]
     private ?string $password = null;
 
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $avatar = null;
+    // File name in public/img/avatars, one of AVATARS.
+    #[ORM\Column(length: 30)]
+    #[Assert\Choice(choices: self::AVATARS, message: 'Choisis un des avatars proposés.')]
+    private string $avatar = self::DEFAULT_AVATAR;
 
     #[ORM\Column(length: 50, unique: true, nullable: true)]
     private ?string $discordId = null;
@@ -145,12 +154,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $data;
     }
 
-    public function getAvatar(): ?string
+    public function getAvatar(): string
     {
         return $this->avatar;
     }
 
-    public function setAvatar(?string $avatar): static
+    public function setAvatar(string $avatar): static
     {
         $this->avatar = $avatar;
 
