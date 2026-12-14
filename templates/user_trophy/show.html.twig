@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Trophée rouillé{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/reward.css') }}">
+{% endblock %}
+
+{% block body %}
+    {{ include('_partials/_topbar.html.twig') }}
+
+    <main class="container reward">
+        <h1 class="page-title reward__title">{{ userTrophy.revealed ? 'Ton trophée' : 'Un trophée à nettoyer !' }}</h1>
+        <p class="text-muted reward__subtitle">
+            {% if userTrophy.project %}
+                Gagné en terminant « {{ userTrophy.project.name }} » le {{ userTrophy.obtainedAt|date('d.m.Y') }}
+            {% else %}
+                Gagné grâce à un achievement le {{ userTrophy.obtainedAt|date('d.m.Y') }}
+            {% endif %}
+        </p>
+
+        <div class="reward__grid">
+            {{ include('user_trophy/_scratch_panel.html.twig') }}
+        </div>
+
+        <div class="reward__actions">
+            <a href="{{ path('app_profile', {_fragment: 'trophies'}) }}" class="btn btn--primary">Voir mes trophées</a>
+            <a href="{{ path('app_project_index') }}" class="btn btn--ghost">Mes projets</a>
+        </div>
+    </main>
+{% endblock %}
+
+{% block javascripts %}
+    {% if not userTrophy.revealed %}
+        <script src="{{ asset('js/scratch.js') }}"></script>
+    {% endif %}
+{% endblock %}

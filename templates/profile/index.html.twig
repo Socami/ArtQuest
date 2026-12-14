@@ -1,0 +1,141 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profil{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/profile.css') }}">
+{% endblock %}
+
+{% block body %}
+    {{ include('_partials/_topbar.html.twig') }}
+
+    {% set user = app.user %}
+    {% set avatar = user.avatar ? asset('uploads/avatars/' ~ user.avatar) : asset('img/avatar.svg') %}
+
+    <main class="container">
+        <a href="{{ path('app_project_index') }}" class="back-link">← Mes projets</a>
+
+        {{ include('_partials/_flashes.html.twig') }}
+
+        {# Carte d'identité #}
+        <section class="profile-card card">
+            <div class="profile-card__identity">
+                <img class="profile-card__avatar" src="{{ avatar }}" alt="">
+                <div>
+                    <h1 class="profile-card__name">{{ user.pseudo }}</h1>
+                    <form action="{{ path('app_profile_title') }}" method="post" id="title-form">
+                        <input type="hidden" name="_token" value="{{ csrf_token('profile-title') }}">
+                        <label class="profile-card__title-select">
+                            <span class="sr-only">Titre affiché</span>
+                            <select name="title">
+                                <option value="0">{{ stacks is empty ? 'Gagne un trophée pour débloquer un titre' : 'Aucun titre' }}</option>
+                                {% for stack in stacks %}
+                                    <option value="{{ stack.trophy.id }}" {{ stack.trophy is same as(user.displayedTitleTrophy) ? 'selected' }}>{{ stack.trophy.title }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                        <button type="submit" class="sr-only">Changer de titre</button>
+                    </form>
+                </div>
+            </div>
+
+            <ul class="showcase" aria-label="Trophées mis en avant">
+                {% for i in 0..(maxShowcase - 1) %}
+                    {% if showcase[i] is defined %}
+                        <li class="showcase__slot"><img src="{{ asset('uploads/trophies/' ~ showcase[i].trophy.image) }}" alt="{{ showcase[i].trophy.name }}" title="{{ showcase[i].trophy.name }}"></li>
+                    {% else %}
+                        <li class="showcase__slot showcase__slot--empty">Vide</li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </section>
+
+        {# Trophées #}
+        <section class="profile-section">
+            <header class="profile-section__head">
+                <h2 class="section-title">Trophées</h2>
+                <p class="text-muted"><strong id="showcase-count">{{ showcase|length }}</strong> / {{ maxShowcase }} en vitrine</p>
+            </header>
+
+            <ul class="trophies" id="trophies" data-max-showcase="{{ maxShowcase }}">
+                {% for userTrophy in rusty %}
+                    <li class="trophy trophy--locked">
+                        <span class="trophy__lock" aria-hidden="true">✨</span>
+                        <img src="{{ asset('uploads/trophies/' ~ userTrophy.trophy.image) }}" alt="">
+                        <p class="trophy__name">Trophée rouillé</p>
+                        <a href="{{ path('app_user_trophy_show', {id: userTrophy.id}) }}" class="btn btn--primary btn--small">Gratter</a>
+                    </li>
+                {% endfor %}
+
+                {% for stack in stacks %}
+                    {% set trophy = stack.trophy %}
+                    <li class="trophy trophy--{{ trophy.rarity.value }}">
+                        <form action="{{ path('app_profile_showcase', {id: trophy.id}) }}" method="post">
+                            <input type="hidden" name="_token" value="{{ csrf_token('showcase-' ~ trophy.id) }}">
+                            <button type="submit" class="trophy__star{{ stack.showcased ? ' is-active' }}" aria-label="{{ stack.showcased ? 'Retirer de la vitrine' : 'Mettre en vitrine' }}">★</button>
+                        </form>
+                        <img src="{{ asset('uploads/trophies/' ~ trophy.image) }}" alt="">
+                        <p class="trophy__name">{{ trophy.name }}{% if stack.count > 1 %} <span class="trophy__qty">×{{ stack.count }}</span>{% endif %}</p>
+                        <span class="rarity rarity--{{ trophy.rarity.value }}">{{ trophy.rarity.label }}</span>
+                    </li>
+                {% endfor %}
+
+                {% for trophy in locked %}
+                    <li class="trophy trophy--locked">
+                        <span class="trophy__lock" aria-hidden="true">🔒</span>
+                        <img src="{{ asset('uploads/trophies/' ~ trophy.image) }}" alt="">
+                        <p class="trophy__name">???</p>
+                        <span class="rarity rarity--{{ trophy.rarity.value }}">{{ trophy.rarity.label }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        {# Achievements #}
+        <section class="profile-section">
+            <header class="profile-section__head">
+                <h2 class="section-title">Achievements</h2>
+                <p class="text-muted">{{ claimedCount }} / {{ progressList|length }} obtenus</p>
+            </header>
+
+            <ul class="achievements">
+                {% for progress in progressList %}
+                    {% set achievement = progress.achievement %}
+                    <li class="achievement{{ progress.claimable ? ' achievement--claimable' }}{{ progress.claimed ? ' achievement--claimed' }}">
+                        <span class="achievement__icon">{{ progress.claimed ? '✓' : '★' }}</span>
+                        <div class="achievement__body">
+                            <p class="achievement__name">{{ achievement.name }}</p>
+                            <p class="achievement__desc">{{ achievement.description }}</p>
+                            <div class="achievement__progress">
+                                <div class="progress"><div class="progress__bar" style="width: {{ progress.percent }}%"></div></div>
+                                <span>{{ progress.shownValue }} / {{ progress.target }}</span>
+                            </div>
+                        </div>
+                        {% if progress.claimable %}
+                            <form action="{{ path('app_profile_claim', {id: achievement.id}) }}" method="post">
+                                <input type="hidden" name="_token" value="{{ csrf_token('claim-' ~ achievement.id) }}">
+                                <button type="submit" class="btn btn--primary btn--small">Claim</button>
+                            </form>
+                        {% elseif progress.claimed %}
+                            <span class="achievement__status">Obtenu</span>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        {# Compte #}
+        <section class="profile-section profile-danger">
+            <h2 class="section-title">Compte</h2>
+            <form action="{{ path('app_profile_delete') }}" method="post" data-confirm="Supprimer ton compte ? Tes projets, tes images et tes trophées seront effacés pour de bon.">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete-account') }}">
+                <button type="submit" class="btn btn--danger btn--small">Supprimer mon compte</button>
+            </form>
+        </section>
+    </main>
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ asset('js/profile.js') }}"></script>
+{% endblock %}

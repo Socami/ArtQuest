@@ -15,4 +15,18 @@ class MedalRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Medal::class);
     }
+
+    /**
+     * The medal with the highest minimum score that the score reaches.
+     */
+    public function findOneForScore(int $score): ?Medal
+    {
+        return $this->createQueryBuilder('m')
+            ->andWhere('m.minScore <= :score')
+            ->setParameter('score', $score)
+            ->orderBy('m.minScore', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

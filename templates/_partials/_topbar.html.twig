@@ -2,8 +2,7 @@
     <a href="{{ path('app_project_index') }}" class="topbar__logo">{{ app_name }}</a>
     <nav class="topbar__nav">
         <a href="{{ path('app_logout') }}" class="topbar__link">Déconnexion</a>
-        {# TODO: link to the profile page once it exists. #}
-        <a href="#" class="avatar" aria-label="Mon profil">
+        <a href="{{ path('app_profile') }}" class="avatar" aria-label="Mon profil">
             <img src="{{ app.user.avatar ? asset('uploads/avatars/' ~ app.user.avatar) : asset('img/avatar.svg') }}" alt="">
         </a>
     </nav>

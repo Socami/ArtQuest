@@ -61,7 +61,15 @@ function revealTrophy() {
     isRevealed = true;
     scratch.classList.add("is-revealed");
     reveal.classList.add("is-visible");
-    // Côté Symfony : requête POST pour passer "revealed" à true
+
+    // La rareté est déjà en base : ce POST passe seulement "revealed" à true
+    const body = new FormData();
+    body.append("_token", scratch.dataset.revealToken);
+    fetch(scratch.dataset.revealUrl, { method: "POST", body })
+        .then((response) => {
+            if (!response.ok) console.warn("Révélation non enregistrée :", response.status);
+        })
+        .catch((error) => console.warn("Révélation non enregistrée :", error));
 }
 
 // ======= ÉVÉNEMENTS (souris + tactile) ========

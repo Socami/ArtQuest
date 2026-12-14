@@ -17,6 +17,18 @@ class ProjectRepository extends ServiceEntityRepository
         parent::__construct($registry, Project::class);
     }
 
+    public function findLastCompleted(User $owner): ?Project
+    {
+        return $this->createQueryBuilder('p')
+            ->andWhere('p.owner = :owner')
+            ->andWhere('p.completedAt IS NOT NULL')
+            ->setParameter('owner', $owner)
+            ->orderBy('p.completedAt', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     /**
      * Projects in progress first, by deadline, then the completed ones, the most recent first.
      *

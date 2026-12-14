@@ -4,11 +4,11 @@ namespace App\DataFixtures;
 
 use App\Entity\Deliverable;
 use App\Entity\DeliverableCategory;
-use App\Entity\Medal;
 use App\Entity\Project;
 use App\Entity\Trophy;
 use App\Entity\User;
 use App\Entity\UserTrophy;
+use App\Service\MedalService;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
@@ -24,6 +24,7 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
 
     public function __construct(
         private readonly UserPasswordHasherInterface $passwordHasher,
+        private readonly MedalService $medalService,
         private readonly Filesystem $filesystem,
         #[Autowire('%kernel.project_dir%/public/uploads')]
         private readonly string $uploadDir,
@@ -48,9 +49,8 @@ class UserFixtures extends Fixture implements DependentFixtureInterface
             ['Esquisses', 3, 3],
             ['Versions finales', 2, 2],
         ]);
-        $poster
-            ->setCompletedAt(new \DateTimeImmutable('-30 days'))
-            ->setMedal($this->getReference(MedalFixtures::SILVER, Medal::class));
+        $poster->setCompletedAt(new \DateTimeImmutable('-30 days'));
+        $this->medalService->award($poster);
         $manager->persist($poster);
 
         $silverBrush = $this->getReference(TrophyFixtures::SILVER_BRUSH, Trophy::class);

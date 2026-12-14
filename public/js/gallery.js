@@ -72,10 +72,3 @@ document.querySelectorAll(".gallery__upload input[type=file]").forEach((input) =
         input.form.requestSubmit();
     });
 });
-
-// ======= CONFIRMATION AVANT SUPPRESSION ========
-document.querySelectorAll("form[data-confirm]").forEach((form) => {
-    form.addEventListener("submit", (event) => {
-        if (!confirm(form.dataset.confirm)) event.preventDefault();
-    });
-});

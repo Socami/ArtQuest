@@ -1,22 +1,19 @@
 // ======= VITRINE : 3 TROPHÉES MAXIMUM ========
-// Démo uniquement : côté Symfony, chaque clic enverra une requête POST.
-const MAX_SHOWCASE = 3;
+// Chaque étoile est un formulaire POST : le serveur enregistre et vérifie aussi la limite
 const trophies = document.getElementById("trophies");
-const counter = document.getElementById("showcase-count");
+const MAX_SHOWCASE = Number(trophies.dataset.maxShowcase);
 
-trophies.addEventListener("click", (event) => {
-    const star = event.target.closest(".trophy__star");
-    if (!star) return;
+trophies.addEventListener("submit", (event) => {
+    const star = event.target.querySelector(".trophy__star");
+    if (!star || star.classList.contains("is-active")) return;
 
     const activeCount = trophies.querySelectorAll(".trophy__star.is-active").length;
-    const isActive = star.classList.contains("is-active");
-
-    if (!isActive && activeCount >= MAX_SHOWCASE) {
+    if (activeCount >= MAX_SHOWCASE) {
+        event.preventDefault();
         alert("Ta vitrine est pleine : retire d'abord un trophée.");
-        return;
     }
-
-    star.classList.toggle("is-active");
-    star.setAttribute("aria-label", isActive ? "Mettre en vitrine" : "Retirer de la vitrine");
-    counter.textContent = trophies.querySelectorAll(".trophy__star.is-active").length;
 });
+
+// ======= TITRE : ENREGISTRÉ DÈS LE CHOIX ========
+const titleForm = document.getElementById("title-form");
+titleForm.querySelector("select").addEventListener("change", () => titleForm.requestSubmit());

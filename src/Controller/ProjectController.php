@@ -7,7 +7,10 @@ use App\Entity\Project;
 use App\Entity\User;
 use App\Form\ProjectType;
 use App\Repository\ProjectRepository;
+use App\Repository\UserTrophyRepository;
 use App\Security\Voter\ProjectVoter;
+use App\Service\MedalService;
+use App\Service\TrophyDrawService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -80,6 +83,45 @@ final class ProjectController extends AbstractController
         return $this->render('project/edit.html.twig', [
             'project' => $project,
             'form' => $form,
+        ]);
+    }
+
+    #[Route('/{id}/terminer', name: 'app_project_complete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted(ProjectVoter::COMPLETE, 'project')]
+    public function complete(
+        Request $request,
+        Project $project,
+        MedalService $medalService,
+        TrophyDrawService $trophyDrawService,
+        EntityManagerInterface $entityManager,
+        #[CurrentUser] User $user,
+    ): Response {
+        if (!$this->isCsrfTokenValid('complete-project-'.$project->getId(), $request->request->getString('_token'))) {
+            $this->addFlash('error', 'Le formulaire a expiré, réessaie.');
+
+            return $this->redirectToRoute('app_project_show', ['id' => $project->getId()]);
+        }
+
+        $project->setCompletedAt(new \DateTimeImmutable());
+        $medal = $medalService->award($project);
+        $trophyDrawService->giveTrophy($user, $medal, $project);
+        $entityManager->flush();
+
+        return $this->redirectToRoute('app_project_reward', ['id' => $project->getId()]);
+    }
+
+    #[Route('/{id}/recompense', name: 'app_project_reward', requirements: ['id' => '\d+'], methods: ['GET'])]
+    #[IsGranted(ProjectVoter::VIEW, 'project')]
+    public function reward(Project $project, MedalService $medalService, UserTrophyRepository $userTrophyRepository): Response
+    {
+        if (!$project->isCompleted()) {
+            return $this->redirectToRoute('app_project_show', ['id' => $project->getId()]);
+        }
+
+        return $this->render('project/reward.html.twig', [
+            'project' => $project,
+            'score' => $medalService->calculateScore($project),
+            'userTrophy' => $userTrophyRepository->findOneBy(['project' => $project, 'user' => $project->getOwner()]),
         ]);
     }
 

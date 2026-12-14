@@ -1,0 +1,21 @@
+{# Rusty trophy to scratch. Expects userTrophy. scratch.js posts to the reveal route when 55 % is scratched. #}
+{% set trophy = userTrophy.trophy %}
+<section class="reward__panel card">
+    <h2 class="section-title">Trophée rouillé</h2>
+
+    <div class="scratch{{ userTrophy.revealed ? ' is-revealed' }}" id="scratch" data-rarity="{{ trophy.rarity.value }}"
+         data-reveal-url="{{ path('app_user_trophy_reveal', {id: userTrophy.id}) }}"
+         data-reveal-token="{{ csrf_token('reveal-trophy-' ~ userTrophy.id) }}">
+        <div class="scratch__content">
+            <img src="{{ asset('uploads/trophies/' ~ trophy.image) }}" alt="{{ trophy.name }}">
+        </div>
+        <canvas class="scratch__canvas" id="scratch-canvas"></canvas>
+        <p class="scratch__hint">Frotte pour nettoyer</p>
+    </div>
+
+    <div class="reveal{{ userTrophy.revealed ? ' is-visible' }}" id="reveal">
+        <span class="rarity rarity--{{ trophy.rarity.value }}">{{ trophy.rarity.label }}</span>
+        <p class="reveal__name">{{ trophy.name }}</p>
+        <p class="text-muted">Titre débloqué : « {{ trophy.title }} »</p>
+    </div>
+</section>

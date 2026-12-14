@@ -27,6 +27,7 @@
     <body>
         {% block body %}{% endblock %}
 
+        <script src="{{ asset('js/confirm.js') }}"></script>
         {# Page scripts, at the end of the body as in the mockups: they read the DOM as soon as they run. #}
         {% block javascripts %}{% endblock %}
     </body>

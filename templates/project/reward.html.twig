@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Projet terminé : {{ project.name }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/reward.css') }}">
+{% endblock %}
+
+{% block body %}
+    {{ include('_partials/_topbar.html.twig') }}
+
+    {% set duration = date(project.createdAt|date('Y-m-d')).diff(date(project.completedAt|date('Y-m-d'))).days %}
+
+    <main class="container reward">
+        <h1 class="page-title reward__title">Projet terminé !</h1>
+        <p class="text-muted reward__subtitle">
+            {{ project.name }} · {{ project.deliverableCount }} livrable{{ project.deliverableCount > 1 ? 's' }}
+            en {{ duration }} jour{{ duration > 1 ? 's' }}
+        </p>
+
+        <div class="reward__grid">
+            <section class="reward__panel card">
+                <h2 class="section-title">Médaille</h2>
+                {% if project.medal %}
+                    <div class="medal" style="background-color: {{ project.medal.color }}">{{ project.medal.name }}</div>
+                {% endif %}
+                <p class="text-muted reward__info">Score : {{ score }}. Plus ton projet est gros, plus tes chances de trophée rare augmentent.</p>
+            </section>
+
+            {% if userTrophy %}
+                {{ include('user_trophy/_scratch_panel.html.twig') }}
+            {% endif %}
+        </div>
+
+        <div class="reward__actions">
+            <a href="{{ path('app_profile', {_fragment: 'trophies'}) }}" class="btn btn--primary">Voir mes trophées</a>
+            <a href="{{ path('app_project_index') }}" class="btn btn--ghost">Mes projets</a>
+        </div>
+    </main>
+{% endblock %}
+
+{% block javascripts %}
+    {% if userTrophy and not userTrophy.revealed %}
+        <script src="{{ asset('js/scratch.js') }}"></script>
+    {% endif %}
+{% endblock %}
