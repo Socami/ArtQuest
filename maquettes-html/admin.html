@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin : trophées | TITRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="projets.html" class="topbar__logo">Titre</a>
+        <nav class="topbar__nav">
+            <a href="projets.html" class="topbar__link">Retour au site</a>
+            <a href="profil.html" class="avatar" aria-label="Mon profil"><img src="img/avatar.svg" alt=""></a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">Administration</h1>
+
+        <!-- Onglets : une seule mise en page pour les 3 entités -->
+        <nav class="admin-tabs">
+            <a href="admin.html" class="admin-tabs__link is-active">Trophées</a>
+            <a href="#" class="admin-tabs__link">Achievements</a>
+            <a href="#" class="admin-tabs__link">Médailles</a>
+        </nav>
+
+        <p class="flash">Trophée « Plume du phénix » créé avec succès.</p>
+
+        <div class="admin-layout">
+            <!-- Liste -->
+            <section class="admin-list card">
+                <h2 class="section-title">Liste (10)</h2>
+
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Nom</th>
+                                <th>Rareté</th>
+                                <th>Titre</th>
+                                <th><span class="sr-only">Actions</span></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><img class="table__thumb" src="img/trophy.svg" alt=""></td>
+                                <td>Plume du phénix</td>
+                                <td><span class="rarity rarity--legendary">Légendaire</span></td>
+                                <td>Légende vivante</td>
+                                <td class="table__actions">
+                                    <a href="#" class="btn btn--ghost btn--small">Modifier</a>
+                                    <button type="button" class="btn btn--danger btn--small">Supprimer</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><img class="table__thumb" src="img/trophy.svg" alt=""></td>
+                                <td>Chevalet de cristal</td>
+                                <td><span class="rarity rarity--epic">Épique</span></td>
+                                <td>Virtuose</td>
+                                <td class="table__actions">
+                                    <a href="#" class="btn btn--ghost btn--small">Modifier</a>
+                                    <button type="button" class="btn btn--danger btn--small">Supprimer</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><img class="table__thumb" src="img/trophy.svg" alt=""></td>
+                                <td>Pinceau d'argent</td>
+                                <td><span class="rarity rarity--rare">Rare</span></td>
+                                <td>Coloriste</td>
+                                <td class="table__actions">
+                                    <a href="#" class="btn btn--ghost btn--small">Modifier</a>
+                                    <button type="button" class="btn btn--danger btn--small">Supprimer</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><img class="table__thumb" src="img/trophy.svg" alt=""></td>
+                                <td>Crayon émoussé</td>
+                                <td><span class="rarity rarity--common">Commun</span></td>
+                                <td>Gribouilleur</td>
+                                <td class="table__actions">
+                                    <a href="#" class="btn btn--ghost btn--small">Modifier</a>
+                                    <button type="button" class="btn btn--danger btn--small">Supprimer</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Formulaire d'ajout -->
+            <section class="admin-form card">
+                <h2 class="section-title">Ajouter</h2>
+
+                <form class="form" action="#" method="post">
+                    <div class="form__group">
+                        <label class="form__label" for="t-name">Nom</label>
+                        <input class="form__input" type="text" id="t-name" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="t-rarity">Rareté</label>
+                        <select class="form__input" id="t-rarity">
+                            <option value="common">Commun</option>
+                            <option value="rare">Rare</option>
+                            <option value="epic">Épique</option>
+                            <option value="legendary">Légendaire</option>
+                        </select>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="t-title">Titre débloqué</label>
+                        <input class="form__input" type="text" id="t-title" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="t-image">Image</label>
+                        <input class="form__input" type="file" id="t-image" accept="image/*">
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--block">Enregistrer</button>
+                </form>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

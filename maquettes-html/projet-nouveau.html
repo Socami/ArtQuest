@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouveau projet | TITRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/project-form.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="projets.html" class="topbar__logo">Titre</a>
+        <a href="profil.html" class="avatar" aria-label="Mon profil"><img src="img/avatar.svg" alt=""></a>
+    </header>
+
+    <main class="container">
+        <a href="projets.html" class="back-link">← Mes projets</a>
+        <h1 class="page-title">Création projet</h1>
+
+        <form class="project-form" action="#" method="post">
+            <!-- Infos générales -->
+            <section class="project-form__panel card">
+                <h2 class="section-title">Informations</h2>
+
+                <div class="form">
+                    <div class="form__group">
+                        <label class="form__label" for="name">Nom du projet</label>
+                        <input class="form__input" type="text" id="name" name="name" placeholder="Ex. : Fanart Zelda" required>
+                    </div>
+
+                    <div class="form__group">
+                        <label class="form__label" for="deadline">Deadline</label>
+                        <input class="form__input" type="date" id="deadline" name="deadline" required>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Catégories de livrables -->
+            <section class="project-form__panel card">
+                <h2 class="section-title">Livrables</h2>
+                <p class="text-muted project-form__hint">Crée tes catégories et indique combien d'images tu dois fournir pour chacune.</p>
+
+                <ul class="categories" id="categories">
+                    <li class="category-row">
+                        <input class="form__input category-row__name" type="text" name="categories[0][name]" placeholder="Nom de la catégorie" value="Croquis" required>
+                        <input class="form__input category-row__count" type="number" name="categories[0][count]" min="1" max="50" value="3" aria-label="Nombre d'images" required>
+                        <button type="button" class="category-row__remove" aria-label="Supprimer la catégorie">✕</button>
+                    </li>
+                </ul>
+
+                <button type="button" class="btn btn--ghost btn--small" id="add-category">+ Ajouter une catégorie</button>
+            </section>
+
+            <!-- Récapitulatif -->
+            <aside class="project-form__summary card">
+                <p class="project-form__summary-label">Médaille visée</p>
+                <p class="medal-preview" id="medal-preview">Bronze</p>
+                <p class="text-muted project-form__summary-detail" id="medal-detail">Score : 0</p>
+
+                <button type="submit" class="btn btn--primary btn--block">Créer le projet</button>
+            </aside>
+        </form>
+    </main>
+
+    <template id="category-template">
+        <li class="category-row">
+            <input class="form__input category-row__name" type="text" placeholder="Nom de la catégorie" required>
+            <input class="form__input category-row__count" type="number" min="1" max="50" value="1" aria-label="Nombre d'images" required>
+            <button type="button" class="category-row__remove" aria-label="Supprimer la catégorie">✕</button>
+        </li>
+    </template>
+
+    <script src="js/project-form.js"></script>
+</body>
+</html>

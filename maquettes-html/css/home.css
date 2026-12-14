@@ -1,0 +1,64 @@
+/* ======= ACCUEIL ======== */
+.home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: var(--space-lg) var(--space-md);
+    text-align: center;
+}
+
+/* ======= TITRE ======== */
+.home__title {
+    font-family: var(--font-display);
+    font-size: var(--fs-hero);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: var(--ls-display);
+    text-transform: uppercase;
+}
+
+.home__tagline {
+    margin-top: var(--space-md);
+    color: var(--color-text-muted);
+    font-size: var(--fs-h3);
+}
+
+/* ======= ACTIONS ======== */
+.home__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
+    margin-top: clamp(3rem, 12vh, 7rem);
+}
+
+.home__actions .btn {
+    min-width: 15rem;
+}
+
+.home__link {
+    color: var(--color-text-muted);
+    font-size: var(--fs-small);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--transition);
+}
+
+/* ======= HOVER ======== */
+.home__link:hover {
+    color: var(--color-accent);
+}
+
+/* ======= RESPONSIVE ======== */
+@media (max-width: 600px) {
+    .home__actions,
+    .home__actions .btn {
+        width: 100%;
+    }
+
+    .home__actions .btn {
+        min-width: 0;
+    }
+}

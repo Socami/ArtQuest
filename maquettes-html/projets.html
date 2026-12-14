@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes projets | TITRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/projects.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="index-connecte.html" class="topbar__logo">Titre</a>
+        <a href="profil.html" class="avatar" aria-label="Mon profil"><img src="img/avatar.svg" alt=""></a>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">Projets :</h1>
+
+        <ul class="projects">
+            <!-- Projet terminé -->
+            <li>
+                <a href="projet.html" class="project-card project-card--done">
+                    <img class="project-card__cover" src="img/oeuvre-1.svg" alt="">
+                    <div class="project-card__body">
+                        <h2 class="project-card__name">Fanart Zelda</h2>
+                        <p class="project-card__meta">Terminé le 02.12.2026</p>
+                    </div>
+                    <span class="project-card__medal project-card__medal--gold" title="Médaille d'or">Or</span>
+                    <span class="project-card__check" aria-label="Projet terminé">✓</span>
+                </a>
+            </li>
+
+            <!-- Projet en cours -->
+            <li>
+                <a href="projet.html" class="project-card">
+                    <img class="project-card__cover" src="img/oeuvre-2.svg" alt="">
+                    <div class="project-card__body">
+                        <h2 class="project-card__name">BD Les Moines</h2>
+                        <p class="project-card__meta">Deadline : 20.12.2026</p>
+                        <div class="progress"><div class="progress__bar" style="width: 60%"></div></div>
+                        <p class="project-card__count">6 / 10 livrables</p>
+                    </div>
+                </a>
+            </li>
+
+            <!-- Projet vide -->
+            <li>
+                <a href="projet.html" class="project-card">
+                    <div class="project-card__cover project-card__cover--empty">Aucune image</div>
+                    <div class="project-card__body">
+                        <h2 class="project-card__name">Pochette album</h2>
+                        <p class="project-card__meta">Deadline : 10.01.2027</p>
+                        <div class="progress"><div class="progress__bar" style="width: 0%"></div></div>
+                        <p class="project-card__count">0 / 4 livrables</p>
+                    </div>
+                </a>
+            </li>
+
+            <!-- Nouveau projet -->
+            <li>
+                <a href="projet-nouveau.html" class="project-add" aria-label="Nouveau projet">
+                    <span class="project-add__icon">+</span>
+                    <span class="project-add__label">Nouveau projet</span>
+                </a>
+            </li>
+        </ul>
+    </main>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil | TITRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="projets.html" class="topbar__logo">Titre</a>
+        <nav class="topbar__nav">
+            <a href="admin.html" class="topbar__link">Admin</a>
+            <a href="index.html" class="topbar__link">Déconnexion</a>
+            <a href="profil.html" class="avatar" aria-label="Mon profil"><img src="img/avatar.svg" alt=""></a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <a href="projets.html" class="back-link">← Mes projets</a>
+
+        <!-- Carte d'identité -->
+        <section class="profile-card card">
+            <div class="profile-card__identity">
+                <img class="profile-card__avatar" src="img/avatar.svg" alt="">
+                <div>
+                    <h1 class="profile-card__name">Joe</h1>
+                    <label class="profile-card__title-select">
+                        <span class="sr-only">Titre affiché</span>
+                        <select name="title">
+                            <option>Virtuose</option>
+                            <option>Coloriste</option>
+                            <option>Gribouilleur</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <ul class="showcase" aria-label="Trophées mis en avant">
+                <li class="showcase__slot"><img src="img/trophy.svg" alt="Chevalet de cristal"></li>
+                <li class="showcase__slot"><img src="img/trophy.svg" alt="Pinceau d'argent"></li>
+                <li class="showcase__slot showcase__slot--empty">Vide</li>
+            </ul>
+        </section>
+
+        <!-- Trophées -->
+        <section class="profile-section">
+            <header class="profile-section__head">
+                <h2 class="section-title">Trophées</h2>
+                <p class="text-muted"><strong id="showcase-count">2</strong> / 3 en vitrine</p>
+            </header>
+
+            <ul class="trophies" id="trophies">
+                <li class="trophy trophy--epic">
+                    <button type="button" class="trophy__star is-active" aria-label="Retirer de la vitrine">★</button>
+                    <img src="img/trophy.svg" alt="">
+                    <p class="trophy__name">Chevalet de cristal</p>
+                    <span class="rarity rarity--epic">Épique</span>
+                </li>
+                <li class="trophy trophy--rare">
+                    <button type="button" class="trophy__star is-active" aria-label="Retirer de la vitrine">★</button>
+                    <img src="img/trophy.svg" alt="">
+                    <p class="trophy__name">Pinceau d'argent</p>
+                    <span class="rarity rarity--rare">Rare</span>
+                </li>
+                <li class="trophy trophy--common">
+                    <button type="button" class="trophy__star" aria-label="Mettre en vitrine">★</button>
+                    <img src="img/trophy.svg" alt="">
+                    <p class="trophy__name">Crayon émoussé <span class="trophy__qty">×2</span></p>
+                    <span class="rarity rarity--common">Commun</span>
+                </li>
+                <li class="trophy trophy--locked">
+                    <span class="trophy__lock" aria-hidden="true">🔒</span>
+                    <img src="img/trophy.svg" alt="">
+                    <p class="trophy__name">???</p>
+                    <span class="rarity rarity--legendary">Légendaire</span>
+                </li>
+                <li class="trophy trophy--locked">
+                    <span class="trophy__lock" aria-hidden="true">🔒</span>
+                    <img src="img/trophy.svg" alt="">
+                    <p class="trophy__name">???</p>
+                    <span class="rarity rarity--rare">Rare</span>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Achievements -->
+        <section class="profile-section">
+            <header class="profile-section__head">
+                <h2 class="section-title">Achievements</h2>
+                <p class="text-muted">5 / 16 obtenus</p>
+            </header>
+
+            <ul class="achievements">
+                <li class="achievement achievement--claimable">
+                    <span class="achievement__icon">★</span>
+                    <div class="achievement__body">
+                        <p class="achievement__name">Touche-à-tout</p>
+                        <p class="achievement__desc">Terminer un projet avec au moins 3 catégories</p>
+                        <div class="achievement__progress">
+                            <div class="progress"><div class="progress__bar" style="width: 100%"></div></div>
+                            <span>3 / 3</span>
+                        </div>
+                    </div>
+                    <a href="projet-termine.html" class="btn btn--primary btn--small">Claim</a>
+                </li>
+                <li class="achievement">
+                    <span class="achievement__icon">★</span>
+                    <div class="achievement__body">
+                        <p class="achievement__name">Ça devient une habitude</p>
+                        <p class="achievement__desc">Terminer 5 projets</p>
+                        <div class="achievement__progress">
+                            <div class="progress"><div class="progress__bar" style="width: 40%"></div></div>
+                            <span>2 / 5</span>
+                        </div>
+                    </div>
+                </li>
+                <li class="achievement achievement--claimed">
+                    <span class="achievement__icon">✓</span>
+                    <div class="achievement__body">
+                        <p class="achievement__name">Premier coup de crayon</p>
+                        <p class="achievement__desc">Terminer 1 projet</p>
+                        <div class="achievement__progress">
+                            <div class="progress"><div class="progress__bar" style="width: 100%"></div></div>
+                            <span>1 / 1</span>
+                        </div>
+                    </div>
+                    <span class="achievement__status">Obtenu</span>
+                </li>
+                <li class="achievement">
+                    <span class="achievement__icon">★</span>
+                    <div class="achievement__body">
+                        <p class="achievement__name">Série</p>
+                        <p class="achievement__desc">Terminer un projet avec au moins 10 livrables</p>
+                        <div class="achievement__progress">
+                            <div class="progress"><div class="progress__bar" style="width: 0%"></div></div>
+                            <span>0 / 10</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Compte -->
+        <section class="profile-section profile-danger">
+            <h2 class="section-title">Compte</h2>
+            <button type="button" class="btn btn--danger btn--small">Supprimer mon compte</button>
+        </section>
+    </main>
+
+    <script src="js/profile.js"></script>
+</body>
+</html>

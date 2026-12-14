@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet terminé | TITRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/reward.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="projets.html" class="topbar__logo">Titre</a>
+        <a href="profil.html" class="avatar" aria-label="Mon profil"><img src="img/avatar.svg" alt=""></a>
+    </header>
+
+    <main class="container reward">
+        <h1 class="page-title reward__title">Projet terminé !</h1>
+        <p class="text-muted reward__subtitle">BD Les Moines · 10 livrables en 24 jours</p>
+
+        <div class="reward__grid">
+            <!-- Médaille -->
+            <section class="reward__panel card">
+                <h2 class="section-title">Médaille</h2>
+                <div class="medal medal--gold">Or</div>
+                <p class="text-muted reward__info">Score : 34. Plus ton projet est gros, plus tes chances de trophée rare augmentent.</p>
+            </section>
+
+            <!-- Trophée rouillé à gratter -->
+            <section class="reward__panel card">
+                <h2 class="section-title">Trophée rouillé</h2>
+
+                <div class="scratch" id="scratch" data-rarity="epic">
+                    <div class="scratch__content">
+                        <img src="img/trophy.svg" alt="Chevalet de cristal">
+                    </div>
+                    <canvas class="scratch__canvas" id="scratch-canvas"></canvas>
+                    <p class="scratch__hint">Frotte pour nettoyer</p>
+                </div>
+
+                <div class="reveal" id="reveal">
+                    <span class="rarity rarity--epic">Épique</span>
+                    <p class="reveal__name">Chevalet de cristal</p>
+                    <p class="text-muted">Titre débloqué : « Virtuose »</p>
+                </div>
+            </section>
+        </div>
+
+        <div class="reward__actions">
+            <a href="profil.html" class="btn btn--primary">Voir mes trophées</a>
+            <a href="projets.html" class="btn btn--ghost">Mes projets</a>
+        </div>
+    </main>
+
+    <script src="js/scratch.js"></script>
+</body>
+</html>

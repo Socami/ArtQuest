@@ -1,0 +1,103 @@
+/* ======= FORMULAIRE PROJET ======== */
+.project-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 18rem;
+    gap: var(--space-lg);
+    align-items: start;
+}
+
+.project-form__hint {
+    margin-bottom: var(--space-md);
+    font-size: var(--fs-small);
+}
+
+/* ======= CATÉGORIES ======== */
+.categories {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+}
+
+.category-row {
+    display: grid;
+    grid-template-columns: 1fr 5rem 2.5rem;
+    gap: var(--space-xs);
+    align-items: center;
+}
+
+.category-row__remove {
+    height: 100%;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+    transition: color var(--transition), background-color var(--transition);
+}
+
+/* ======= RÉCAPITULATIF ======== */
+.project-form__summary {
+    position: sticky;
+    top: var(--space-lg);
+    text-align: center;
+}
+
+.project-form__summary-label {
+    color: var(--color-text-muted);
+    font-size: var(--fs-small);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.medal-preview {
+    display: grid;
+    place-items: center;
+    width: 7rem;
+    aspect-ratio: 1;
+    margin: var(--space-md) auto var(--space-sm);
+    border: 6px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background-color: var(--color-bronze);
+    color: var(--color-text-dark);
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    text-transform: uppercase;
+    transition: background-color var(--transition);
+}
+
+.medal-preview--silver {
+    background-color: var(--color-silver);
+}
+
+.medal-preview--gold {
+    background-color: var(--color-gold);
+}
+
+.project-form__summary-detail {
+    margin-bottom: var(--space-lg);
+    font-size: var(--fs-small);
+}
+
+/* ======= HOVER ======== */
+.category-row__remove:hover {
+    background-color: var(--color-danger);
+    color: var(--color-white);
+}
+
+/* ======= RESPONSIVE ======== */
+@media (max-width: 1024px) {
+    .project-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .project-form__summary {
+        grid-column: 1 / -1;
+        position: static;
+    }
+}
+
+@media (max-width: 700px) {
+    .project-form {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+}

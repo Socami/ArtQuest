@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BD Les Moines | TITRE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Encode+Sans+Condensed:wght@400;600;700&family=Russo+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/project.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="projets.html" class="topbar__logo">Titre</a>
+        <a href="profil.html" class="avatar" aria-label="Mon profil"><img src="img/avatar.svg" alt=""></a>
+    </header>
+
+    <main class="container">
+        <a href="projets.html" class="back-link">← Mes projets</a>
+
+        <!-- En-tête du projet -->
+        <section class="project-head">
+            <div class="project-head__info">
+                <h1 class="page-title project-head__title">BD Les Moines</h1>
+                <p class="text-muted">Deadline : 20.12.2026 · 6 jours restants</p>
+            </div>
+
+            <div class="project-head__progress">
+                <p class="project-head__count"><strong>6</strong> / 10 livrables</p>
+                <div class="progress"><div class="progress__bar" style="width: 60%"></div></div>
+            </div>
+        </section>
+
+        <!-- Catégorie 1 : complète -->
+        <section class="gallery">
+            <header class="gallery__head">
+                <h2 class="section-title gallery__title">Croquis</h2>
+                <span class="gallery__badge gallery__badge--done">3 / 3 ✓</span>
+                <div class="gallery__arrows">
+                    <button type="button" class="gallery__arrow" data-dir="-1" aria-label="Précédent">‹</button>
+                    <button type="button" class="gallery__arrow" data-dir="1" aria-label="Suivant">›</button>
+                </div>
+            </header>
+
+            <ul class="gallery__track">
+                <li class="gallery__item">
+                    <img src="img/oeuvre-1.svg" alt="Croquis 1">
+                    <button type="button" class="gallery__delete" aria-label="Supprimer l'image">✕</button>
+                </li>
+                <li class="gallery__item">
+                    <img src="img/oeuvre-2.svg" alt="Croquis 2">
+                    <button type="button" class="gallery__delete" aria-label="Supprimer l'image">✕</button>
+                </li>
+                <li class="gallery__item">
+                    <img src="img/oeuvre-3.svg" alt="Croquis 3">
+                    <button type="button" class="gallery__delete" aria-label="Supprimer l'image">✕</button>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Catégorie 2 : en cours -->
+        <section class="gallery">
+            <header class="gallery__head">
+                <h2 class="section-title gallery__title">Planches finales</h2>
+                <span class="gallery__badge">3 / 7</span>
+                <div class="gallery__arrows">
+                    <button type="button" class="gallery__arrow" data-dir="-1" aria-label="Précédent">‹</button>
+                    <button type="button" class="gallery__arrow" data-dir="1" aria-label="Suivant">›</button>
+                </div>
+            </header>
+
+            <ul class="gallery__track">
+                <li class="gallery__item">
+                    <img src="img/oeuvre-4.svg" alt="Planche 1">
+                    <button type="button" class="gallery__delete" aria-label="Supprimer l'image">✕</button>
+                </li>
+                <li class="gallery__item">
+                    <img src="img/oeuvre-5.svg" alt="Planche 2">
+                    <button type="button" class="gallery__delete" aria-label="Supprimer l'image">✕</button>
+                </li>
+                <li class="gallery__item">
+                    <img src="img/oeuvre-6.svg" alt="Planche 3">
+                    <button type="button" class="gallery__delete" aria-label="Supprimer l'image">✕</button>
+                </li>
+                <li class="gallery__item">
+                    <label class="gallery__upload">
+                        <input type="file" accept="image/*" hidden>
+                        <span class="gallery__upload-icon">+</span>
+                        <span>Ajouter une image</span>
+                    </label>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Actions -->
+        <section class="project-actions">
+            <a href="projet-nouveau.html" class="btn btn--ghost">Modifier</a>
+            <button type="button" class="btn btn--danger">Supprimer</button>
+            <a href="projet-termine.html" class="btn btn--primary project-actions__finish">Terminer le projet</a>
+        </section>
+        <p class="text-muted project-actions__hint">Le bouton « Terminer » s'active quand toutes les catégories sont complètes. (Activé ici pour la démo.)</p>
+    </main>
+
+    <script src="js/gallery.js"></script>
+</body>
+</html>
