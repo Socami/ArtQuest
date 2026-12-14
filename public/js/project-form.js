@@ -2,18 +2,13 @@
 const list = document.getElementById("categories");
 const template = document.getElementById("category-template");
 const addButton = document.getElementById("add-category");
-const deadlineInput = document.getElementById("deadline");
+const deadlineInput = document.querySelector("input[type=date]");
 
-function renameInputs() {
-    list.querySelectorAll(".category-row").forEach((row, index) => {
-        row.querySelector(".category-row__name").name = `categories[${index}][name]`;
-        row.querySelector(".category-row__count").name = `categories[${index}][count]`;
-    });
-}
+// Symfony lit les lignes par leur index : chaque nouvelle ligne prend le suivant libre, même après une suppression
+let nextIndex = Number(list.dataset.index);
 
 addButton.addEventListener("click", () => {
-    list.appendChild(template.content.cloneNode(true));
-    renameInputs();
+    list.insertAdjacentHTML("beforeend", template.innerHTML.replaceAll("__name__", nextIndex++));
     updateMedal();
     list.lastElementChild.querySelector("input").focus();
 });
@@ -22,12 +17,11 @@ list.addEventListener("click", (event) => {
     if (!event.target.matches(".category-row__remove")) return;
     if (list.children.length === 1) return; // au moins une catégorie
     event.target.closest(".category-row").remove();
-    renameInputs();
     updateMedal();
 });
 
 // ======= APERÇU DE LA MÉDAILLE ========
-// Même calcul que le service côté Symfony : livrables + jours jusqu'à la deadline
+// Même calcul que le service côté Symfony : livrables + jours entre la création et la deadline
 const preview = document.getElementById("medal-preview");
 const detail = document.getElementById("medal-detail");
 
@@ -35,10 +29,12 @@ function updateMedal() {
     const deliverables = [...list.querySelectorAll(".category-row__count")]
         .reduce((sum, input) => sum + (parseInt(input.value, 10) || 0), 0);
 
+    // Date de création du projet (aujourd'hui pour un nouveau projet)
+    const createdAt = new Date(list.closest("form").dataset.createdAt);
     let days = 0;
     if (deadlineInput.value) {
-        const diff = new Date(deadlineInput.value) - new Date();
-        days = Math.max(0, Math.ceil(diff / 86400000));
+        const diff = new Date(deadlineInput.value) - createdAt;
+        days = Math.max(0, Math.round(diff / 86400000));
     }
 
     const score = deliverables + days;

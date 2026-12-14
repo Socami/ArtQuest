@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes projets{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/projects.css') }}">
+{% endblock %}
+
+{% block body %}
+    {{ include('_partials/_topbar.html.twig') }}
+
+    <main class="container">
+        {{ include('_partials/_flashes.html.twig') }}
+
+        <h1 class="page-title">Projets :</h1>
+
+        <ul class="projects">
+            {% for project in projects %}
+                {% set cover = project.cover %}
+                <li>
+                    <a href="{{ path('app_project_show', {id: project.id}) }}" class="project-card{{ project.completed ? ' project-card--done' }}">
+                        {% if cover %}
+                            <img class="project-card__cover" src="{{ asset('uploads/' ~ cover.imageFile) }}" alt="">
+                        {% else %}
+                            <div class="project-card__cover project-card__cover--empty">Aucune image</div>
+                        {% endif %}
+
+                        <div class="project-card__body">
+                            <h2 class="project-card__name">{{ project.name }}</h2>
+
+                            {% if project.completed %}
+                                <p class="project-card__meta">Terminé le {{ project.completedAt|date('d.m.Y') }}</p>
+                            {% else %}
+                                {% set expected = project.expectedDeliverableCount %}
+                                {% set uploaded = project.deliverableCount %}
+                                <p class="project-card__meta">Deadline : {{ project.deadline|date('d.m.Y') }}</p>
+                                <div class="progress"><div class="progress__bar" style="width: {{ expected > 0 ? (uploaded * 100 / expected)|round : 0 }}%"></div></div>
+                                <p class="project-card__count">{{ uploaded }} / {{ expected }} livrables</p>
+                            {% endif %}
+                        </div>
+
+                        {% if project.medal %}
+                            <span class="project-card__medal" style="background-color: {{ project.medal.color }}" title="Médaille : {{ project.medal.name }}">{{ project.medal.name }}</span>
+                        {% endif %}
+                        {% if project.completed %}
+                            <span class="project-card__check" aria-label="Projet terminé">✓</span>
+                        {% endif %}
+                    </a>
+                </li>
+            {% endfor %}
+
+            <li>
+                <a href="{{ path('app_project_new') }}" class="project-add" aria-label="Nouveau projet">
+                    <span class="project-add__icon">+</span>
+                    <span class="project-add__label">Nouveau projet</span>
+                </a>
+            </li>
+        </ul>
+    </main>
+{% endblock %}

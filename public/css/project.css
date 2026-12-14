@@ -138,6 +138,10 @@
     line-height: 1;
 }
 
+.gallery__upload-form {
+    height: 100%;
+}
+
 /* ======= ACTIONS ======== */
 .project-actions {
     display: flex;

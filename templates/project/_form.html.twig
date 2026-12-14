@@ -1,0 +1,55 @@
+{# Shared by new.html.twig and edit.html.twig. #}
+{% macro category_row(category) %}
+    <li class="category-row">
+        {{ form_widget(category.name, {attr: {class: 'category-row__name'}}) }}
+        {{ form_widget(category.expectedCount, {attr: {class: 'category-row__count'}}) }}
+        <button type="button" class="category-row__remove" aria-label="Supprimer la catégorie">✕</button>
+        {{ form_errors(category.name) }}
+        {{ form_errors(category.expectedCount) }}
+    </li>
+{% endmacro %}
+
+{# The creation date gives the medal preview the same number of days as MedalService. #}
+{{ form_start(form, {attr: {class: 'project-form', 'data-created-at': (project.createdAt ?? 'now')|date('Y-m-d')}}) }}
+    {{ form_errors(form) }}
+
+    <section class="project-form__panel card">
+        <h2 class="section-title">Informations</h2>
+
+        <div class="form">
+            {{ form_row(form.name) }}
+            {{ form_row(form.deadline) }}
+        </div>
+    </section>
+
+    <section class="project-form__panel card">
+        <h2 class="section-title">Livrables</h2>
+        <p class="text-muted project-form__hint">Crée tes catégories et indique combien d'images tu dois fournir pour chacune.</p>
+
+        {{ form_errors(form.categories) }}
+
+        <ul class="categories" id="categories" data-index="{{ form.categories|length > 0 ? (form.categories|last).vars.name + 1 : 0 }}">
+            {% for category in form.categories %}
+                {{ _self.category_row(category) }}
+            {% endfor %}
+        </ul>
+
+        <button type="button" class="btn btn--ghost btn--small" id="add-category">+ Ajouter une catégorie</button>
+    </section>
+
+    <aside class="project-form__summary card">
+        <p class="project-form__summary-label">Médaille visée</p>
+        <p class="medal-preview" id="medal-preview">Bronze</p>
+        <p class="text-muted project-form__summary-detail" id="medal-detail">Score : 0</p>
+
+        <button type="submit" class="btn btn--primary btn--block">{{ button_label }}</button>
+    </aside>
+
+    {# __name__ is replaced with the index of the row by project-form.js. #}
+    <template id="category-template">
+        {{ _self.category_row(form.categories.vars.prototype) }}
+    </template>
+
+    {# Without any row, form_end would render the collection a second time, with its errors. #}
+    {% do form.categories.setRendered() %}
+{{ form_end(form) }}

@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: DeliverableCategoryRepository::class)]
 class DeliverableCategory
@@ -24,6 +25,7 @@ class DeliverableCategory
     #[ORM\Column]
     #[Assert\NotNull]
     #[Assert\Positive]
+    #[Assert\LessThanOrEqual(50)]
     private ?int $expectedCount = null;
 
     #[ORM\ManyToOne(inversedBy: 'categories')]
@@ -74,6 +76,18 @@ class DeliverableCategory
     public function isComplete(): bool
     {
         return $this->deliverables->count() >= $this->expectedCount;
+    }
+
+    #[Assert\Callback]
+    public function validateExpectedCount(ExecutionContextInterface $context): void
+    {
+        $uploaded = $this->deliverables->count();
+        if (null !== $this->expectedCount && $this->expectedCount < $uploaded) {
+            $context->buildViolation('Cette catégorie contient déjà {{ count }} images : supprime-en avant de baisser le nombre.')
+                ->setParameter('{{ count }}', (string) $uploaded)
+                ->atPath('expectedCount')
+                ->addViolation();
+        }
     }
 
     public function getProject(): ?Project

@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 #[ORM\Entity(repositoryClass: ProjectRepository::class)]
 class Project
@@ -128,6 +129,52 @@ class Project
         }
 
         return true;
+    }
+
+    public function getExpectedDeliverableCount(): int
+    {
+        $count = 0;
+        foreach ($this->categories as $category) {
+            $count += $category->getExpectedCount() ?? 0;
+        }
+
+        return $count;
+    }
+
+    /**
+     * Number of days until the deadline, negative when it has passed.
+     */
+    public function getDaysLeft(): int
+    {
+        $today = new \DateTimeImmutable('today');
+
+        return (int) $today->diff($this->deadline)->format('%r%a');
+    }
+
+    /**
+     * The first uploaded image, used as the cover in the project list.
+     */
+    public function getCover(): ?Deliverable
+    {
+        foreach ($this->categories as $category) {
+            $first = $category->getDeliverables()->first();
+            if (false !== $first) {
+                return $first;
+            }
+        }
+
+        return null;
+    }
+
+    #[Assert\Callback]
+    public function validateDeadline(ExecutionContextInterface $context): void
+    {
+        // Compared to the creation date and not to today, so that a project late on its deadline can still be edited.
+        if (null !== $this->deadline && $this->deadline <= $this->createdAt->setTime(0, 0)) {
+            $context->buildViolation('La deadline doit être après la date de création du projet.')
+                ->atPath('deadline')
+                ->addViolation();
+        }
     }
 
     public function getDeliverableCount(): int

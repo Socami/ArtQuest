@@ -17,8 +17,7 @@
             <p class="home__tagline">Content de te revoir, {{ app.user.pseudo }}.</p>
 
             <div class="home__actions">
-                {# TODO: link to the project list once ProjectController exists. #}
-                <a href="#" class="btn">Commencer</a>
+                <a href="{{ path('app_project_index') }}" class="btn">Commencer</a>
                 <a href="{{ path('app_logout') }}" class="btn btn--primary">Déconnexion</a>
             </div>
         {% else %}

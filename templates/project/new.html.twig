@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau projet{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/project-form.css') }}">
+{% endblock %}
+
+{% block body %}
+    {{ include('_partials/_topbar.html.twig') }}
+
+    <main class="container">
+        <a href="{{ path('app_project_index') }}" class="back-link">← Mes projets</a>
+        <h1 class="page-title">Création projet</h1>
+
+        {{ include('project/_form.html.twig', {project: null, button_label: 'Créer le projet'}) }}
+    </main>
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ asset('js/project-form.js') }}"></script>
+{% endblock %}

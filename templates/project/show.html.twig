@@ -1,0 +1,112 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ project.name }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/project.css') }}">
+{% endblock %}
+
+{% block body %}
+    {{ include('_partials/_topbar.html.twig') }}
+
+    {% set can_edit = is_granted('PROJECT_EDIT', project) %}
+    {% set expected = project.expectedDeliverableCount %}
+    {% set uploaded = project.deliverableCount %}
+
+    <main class="container">
+        <a href="{{ path('app_project_index') }}" class="back-link">← Mes projets</a>
+
+        {{ include('_partials/_flashes.html.twig') }}
+
+        <section class="project-head">
+            <div class="project-head__info">
+                <h1 class="page-title project-head__title">{{ project.name }}</h1>
+                <p class="text-muted">
+                    Deadline : {{ project.deadline|date('d.m.Y') }} ·
+                    {% if project.completed %}
+                        terminé le {{ project.completedAt|date('d.m.Y') }}
+                    {% elseif project.daysLeft > 1 %}
+                        {{ project.daysLeft }} jours restants
+                    {% elseif project.daysLeft == 1 %}
+                        dernier jour demain
+                    {% elseif project.daysLeft == 0 %}
+                        c'est aujourd'hui !
+                    {% else %}
+                        dépassée de {{ -project.daysLeft }} jour{{ project.daysLeft < -1 ? 's' }}
+                    {% endif %}
+                </p>
+            </div>
+
+            <div class="project-head__progress">
+                <p class="project-head__count"><strong>{{ uploaded }}</strong> / {{ expected }} livrables</p>
+                <div class="progress"><div class="progress__bar" style="width: {{ expected > 0 ? (uploaded * 100 / expected)|round : 0 }}%"></div></div>
+            </div>
+        </section>
+
+        {% for category in project.categories %}
+            {% set count = category.deliverables|length %}
+            <section class="gallery" id="category-{{ category.id }}">
+                <header class="gallery__head">
+                    <h2 class="section-title gallery__title">{{ category.name }}</h2>
+                    <span class="gallery__badge{{ category.complete ? ' gallery__badge--done' }}">{{ count }} / {{ category.expectedCount }}{{ category.complete ? ' ✓' }}</span>
+                    <div class="gallery__arrows">
+                        <button type="button" class="gallery__arrow" data-dir="-1" aria-label="Précédent">‹</button>
+                        <button type="button" class="gallery__arrow" data-dir="1" aria-label="Suivant">›</button>
+                    </div>
+                </header>
+
+                <ul class="gallery__track">
+                    {% for deliverable in category.deliverables %}
+                        <li class="gallery__item">
+                            <img src="{{ asset('uploads/' ~ deliverable.imageFile) }}" alt="{{ category.name }} {{ loop.index }}">
+                            {% if can_edit %}
+                                <form action="{{ path('app_deliverable_delete', {id: deliverable.id}) }}" method="post" data-confirm="Supprimer cette image ?">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete-deliverable-' ~ deliverable.id) }}">
+                                    <button type="submit" class="gallery__delete" aria-label="Supprimer l'image">✕</button>
+                                </form>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+
+                    {% if can_edit and not category.complete %}
+                        <li class="gallery__item">
+                            <form class="gallery__upload-form" action="{{ path('app_deliverable_new', {id: category.id}) }}" method="post" enctype="multipart/form-data">
+                                <input type="hidden" name="_token" value="{{ csrf_token('upload-' ~ category.id) }}">
+                                <label class="gallery__upload">
+                                    <input type="file" name="image" accept="image/*" hidden>
+                                    <span class="gallery__upload-icon">+</span>
+                                    <span>Ajouter une image</span>
+                                </label>
+                            </form>
+                        </li>
+                    {% endif %}
+                </ul>
+            </section>
+        {% endfor %}
+
+        <section class="project-actions">
+            {% if can_edit %}
+                <a href="{{ path('app_project_edit', {id: project.id}) }}" class="btn btn--ghost">Modifier</a>
+            {% endif %}
+
+            <form action="{{ path('app_project_delete', {id: project.id}) }}" method="post" data-confirm="Supprimer le projet « {{ project.name }} » et toutes ses images ?">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete-project-' ~ project.id) }}">
+                <button type="submit" class="btn btn--danger">Supprimer</button>
+            </form>
+
+            {% if not project.completed %}
+                {# TODO: post to the completion route once MedalService and TrophyDrawService exist. #}
+                <button type="button" class="btn btn--primary project-actions__finish" {{ is_granted('PROJECT_COMPLETE', project) ? '' : 'disabled' }}>Terminer le projet</button>
+            {% endif %}
+        </section>
+
+        {% if not project.completed and not is_granted('PROJECT_COMPLETE', project) %}
+            <p class="text-muted project-actions__hint">Le bouton « Terminer » s'active quand toutes les catégories sont complètes.</p>
+        {% endif %}
+    </main>
+{% endblock %}
+
+{% block javascripts %}
+    <script src="{{ asset('js/gallery.js') }}"></script>
+{% endblock %}

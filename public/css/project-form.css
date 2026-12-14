@@ -34,6 +34,10 @@
     transition: color var(--transition), background-color var(--transition);
 }
 
+.category-row .form__error {
+    grid-column: 1 / -1;
+}
+
 /* ======= RÉCAPITULATIF ======== */
 .project-form__summary {
     position: sticky;
