@@ -1,0 +1,43 @@
+{# Renders the Symfony forms with the classes of base.css (form__group, form__label, form__input, form__error). #}
+{% extends 'form_div_layout.html.twig' %}
+
+{% block form_row %}
+    <div class="form__group">
+        {{- form_label(form) -}}
+        {{- form_widget(form) -}}
+        {{- form_errors(form) -}}
+        {{- form_help(form) -}}
+    </div>
+{% endblock %}
+
+{# The errors of a RepeatedType (such as "the passwords don't match") belong to the parent field, which has no row of its own. #}
+{% block repeated_row %}
+    {{- block('form_rows') -}}
+    {{- form_errors(form) -}}
+{% endblock %}
+
+{% block form_label %}
+    {%- set label_attr = label_attr|merge({class: (label_attr.class|default('') ~ ' form__label')|trim}) -%}
+    {{- parent() -}}
+{% endblock %}
+
+{% block form_widget_simple %}
+    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' form__input')|trim}) -%}
+    {{- parent() -}}
+{% endblock %}
+
+{% block textarea_widget %}
+    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' form__input')|trim}) -%}
+    {{- parent() -}}
+{% endblock %}
+
+{% block choice_widget_collapsed %}
+    {%- set attr = attr|merge({class: (attr.class|default('') ~ ' form__input')|trim}) -%}
+    {{- parent() -}}
+{% endblock %}
+
+{% block form_errors %}
+    {%- for error in errors -%}
+        <p class="form__error">{{ error.message }}</p>
+    {%- endfor -%}
+{% endblock %}

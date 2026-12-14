@@ -1,0 +1,96 @@
+/* ======= ONGLETS ======== */
+.admin-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-lg);
+}
+
+.admin-tabs__link {
+    padding: 0.625rem 1.25rem;
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    color: var(--color-text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.admin-tabs__link.is-active {
+    background-color: var(--color-accent);
+    color: var(--color-text-dark);
+}
+
+/* ======= MISE EN PAGE ======== */
+.admin-layout {
+    display: grid;
+    grid-template-columns: 1fr 20rem;
+    gap: var(--space-lg);
+    align-items: start;
+}
+
+.admin-list {
+    min-width: 0;
+}
+
+/* ======= TABLEAU ======== */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    min-width: 34rem;
+}
+
+.table th {
+    padding: var(--space-xs) var(--space-sm);
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--fs-small);
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.table td {
+    padding: var(--space-sm);
+    border-bottom: 1px solid var(--color-surface-light);
+    vertical-align: middle;
+}
+
+.table__thumb {
+    width: 2.5rem;
+}
+
+.table__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-xs);
+}
+
+/* ======= FORMULAIRE ======== */
+.admin-form {
+    position: sticky;
+    top: var(--space-lg);
+}
+
+/* ======= HOVER ======== */
+.admin-tabs__link:not(.is-active):hover {
+    color: var(--color-accent);
+}
+
+.table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* ======= RESPONSIVE ======== */
+@media (max-width: 900px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form {
+        position: static;
+        order: -1;
+    }
+}

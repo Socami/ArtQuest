@@ -1,0 +1,195 @@
+/* ======= PAGE RÉCOMPENSE ======== */
+.reward {
+    text-align: center;
+}
+
+.reward__title {
+    margin-bottom: var(--space-xs);
+    color: var(--color-accent);
+}
+
+.reward__subtitle {
+    margin-bottom: var(--space-xl);
+}
+
+.reward__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-lg);
+    align-items: stretch;
+}
+
+.reward__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.reward__info {
+    max-width: 22rem;
+    margin-top: var(--space-md);
+    font-size: var(--fs-small);
+}
+
+/* ======= MÉDAILLE ======== */
+.medal {
+    display: grid;
+    place-items: center;
+    width: 9rem;
+    aspect-ratio: 1;
+    margin-top: var(--space-md);
+    border: 8px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    color: var(--color-text-dark);
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    text-transform: uppercase;
+    animation: medal-pop 0.6s ease-out;
+}
+
+.medal--bronze {
+    background-color: var(--color-bronze);
+}
+
+.medal--silver {
+    background-color: var(--color-silver);
+}
+
+.medal--gold {
+    background-color: var(--color-gold);
+}
+
+/* ======= GRATTAGE ======== */
+.scratch {
+    position: relative;
+    width: min(100%, 18rem);
+    aspect-ratio: 1;
+    border-radius: var(--radius-lg);
+    background-color: var(--color-surface-light);
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+}
+
+.scratch__content {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: var(--space-lg);
+}
+
+.scratch__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    transition: opacity 0.6s ease;
+}
+
+.scratch__hint {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-sm);
+    transform: translateX(-50%);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background-color: rgba(39, 38, 43, 0.75);
+    font-size: var(--fs-small);
+    white-space: nowrap;
+    pointer-events: none;
+    transition: opacity var(--transition);
+}
+
+/* État révélé */
+.scratch.is-revealed .scratch__canvas,
+.scratch.is-revealed .scratch__hint {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scratch[data-rarity="common"].is-revealed {
+    box-shadow: 0 0 0 4px var(--color-common);
+}
+
+.scratch[data-rarity="rare"].is-revealed {
+    box-shadow: 0 0 0 4px var(--color-rare), 0 0 30px var(--color-rare);
+}
+
+.scratch[data-rarity="epic"].is-revealed {
+    box-shadow: 0 0 0 4px var(--color-epic), 0 0 40px var(--color-epic);
+}
+
+.scratch[data-rarity="legendary"].is-revealed {
+    box-shadow: 0 0 0 4px var(--color-legendary), 0 0 50px var(--color-legendary);
+}
+
+/* ======= RÉVÉLATION ======== */
+.reveal {
+    margin-top: var(--space-md);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.reveal.is-visible {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+}
+
+.reveal__name {
+    margin-top: var(--space-xs);
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+}
+
+/* ======= ACTIONS ======== */
+.reward__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+    margin-top: var(--space-xl);
+}
+
+/* ======= ANIMATIONS ======== */
+@keyframes medal-pop {
+    0% {
+        transform: scale(0.3) rotate(-20deg);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* ======= HOVER ======== */
+.scratch__canvas:active {
+    cursor: grabbing;
+}
+
+/* ======= RESPONSIVE ======== */
+@media (prefers-reduced-motion: reduce) {
+    .medal {
+        animation: none;
+    }
+}
+
+@media (max-width: 800px) {
+    .reward__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+
+    .reward__actions .btn {
+        flex: 1;
+    }
+}

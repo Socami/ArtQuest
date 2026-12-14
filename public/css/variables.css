@@ -1,0 +1,55 @@
+/* ======= COULEURS ======== */
+:root {
+    --color-bg: #27262b;
+    --color-surface: #34333a;
+    --color-surface-light: #524f5e;
+    --color-border: #5d5a68;
+    --color-white: #ffffff;
+    --color-text: #ffffff;
+    --color-text-muted: #a9a6b4;
+    --color-text-dark: #27262b;
+    --color-accent: #ffa718;
+    --color-accent-dark: #e08c00;
+    --color-danger: #ff5c5c;
+    --color-discord: #5865f2;
+
+    /* Médailles */
+    --color-bronze: #c27c4a;
+    --color-silver: #c9ccd6;
+    --color-gold: #ffc93c;
+
+    /* Raretés */
+    --color-common: #a9a6b4;
+    --color-rare: #4da3ff;
+    --color-epic: #b46bff;
+    --color-legendary: #ffa718;
+    --color-rust: #8a5636;
+
+/* ======= TYPOGRAPHIE ======== */
+    --font-display: "Russo One", sans-serif;
+    --font-body: "Encode Sans Condensed", sans-serif;
+
+    /* Tailles fluides : min, idéal selon la largeur, max */
+    --fs-hero: clamp(3.5rem, 10vw, 7.5rem);
+    --fs-h1: clamp(1.75rem, 4vw, 2.5rem);
+    --fs-h2: clamp(1.25rem, 2.5vw, 1.625rem);
+    --fs-h3: clamp(1.0625rem, 1.8vw, 1.25rem);
+    --fs-body: 1rem;
+    --fs-small: 0.875rem;
+    --fs-btn: 1.125rem;
+
+    --ls-display: 0.12em;
+
+/* ======= ESPACEMENTS ======== */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1.25rem;
+    --space-lg: 2rem;
+    --space-xl: clamp(2.5rem, 6vw, 4rem);
+
+    --container: 72rem;
+    --radius-sm: 0.625rem;
+    --radius: 1rem;
+    --radius-lg: 1.5rem;
+    --transition: 0.2s ease;
+}

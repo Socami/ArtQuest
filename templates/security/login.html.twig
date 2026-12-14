@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="auth">
+        <a href="{{ path('app_home') }}" class="auth__logo">{{ app_name }}</a>
+
+        <section class="auth__card card">
+            <h1 class="auth__title">Connexion</h1>
+
+            {{ include('_partials/_flashes.html.twig') }}
+
+            <form class="form" action="{{ path('app_login') }}" method="post">
+                {% if error %}
+                    <p class="form__error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</p>
+                {% endif %}
+
+                <div class="form__group">
+                    <label class="form__label" for="pseudo">Pseudo</label>
+                    <input class="form__input" type="text" id="pseudo" name="_username" value="{{ last_username }}" autocomplete="username" required autofocus>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="password">Mot de passe</label>
+                    <input class="form__input" type="password" id="password" name="_password" autocomplete="current-password" required>
+                </div>
+
+                <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+
+                <button type="submit" class="btn btn--primary btn--block">Se connecter</button>
+            </form>
+
+            <p class="auth__switch">Pas encore de compte ? <a href="{{ path('app_register') }}">Inscription</a></p>
+        </section>
+    </main>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+{% endblock %}
+
+{% block body %}
+    <main class="home">
+        {{ include('_partials/_flashes.html.twig') }}
+
+        <h1 class="home__title">{{ app_name }}</h1>
+
+        {% if app.user %}
+            <p class="home__tagline">Content de te revoir, {{ app.user.pseudo }}.</p>
+
+            <div class="home__actions">
+                {# TODO: link to the project list once ProjectController exists. #}
+                <a href="#" class="btn">Commencer</a>
+                <a href="{{ path('app_logout') }}" class="btn btn--primary">Déconnexion</a>
+            </div>
+        {% else %}
+            <p class="home__tagline">Organise tes projets, termine-les, gagne des trophées.</p>
+
+            <div class="home__actions">
+                <a href="{{ path('app_login') }}" class="btn">Connexion</a>
+                <a href="{{ path('app_register') }}" class="home__link">Pas encore de compte ? Inscription</a>
+            </div>
+        {% endif %}
+    </main>
+{% endblock %}

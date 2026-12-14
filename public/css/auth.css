@@ -1,0 +1,70 @@
+/* ======= PAGE CONNEXION / INSCRIPTION ======== */
+.auth {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    min-height: 100vh;
+    padding: var(--space-lg) var(--space-md);
+}
+
+/* ======= LOGO ======== */
+.auth__logo {
+    font-family: var(--font-display);
+    font-size: var(--fs-h1);
+    letter-spacing: var(--ls-display);
+    text-transform: uppercase;
+}
+
+/* ======= CARTE ======== */
+.auth__card {
+    width: min(100%, 26rem);
+}
+
+.auth__title {
+    margin-bottom: var(--space-lg);
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* ======= SÉPARATEUR ======== */
+.auth__separator {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-block: var(--space-md);
+    color: var(--color-text-muted);
+    font-size: var(--fs-small);
+    text-transform: uppercase;
+}
+
+.auth__separator::before,
+.auth__separator::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-border);
+}
+
+/* ======= LIEN BAS ======== */
+.auth__switch {
+    margin-top: var(--space-lg);
+    color: var(--color-text-muted);
+    font-size: var(--fs-small);
+    text-align: center;
+}
+
+.auth__switch a {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
+/* ======= HOVER ======== */
+.auth__switch a:hover {
+    text-decoration: underline;
+}
