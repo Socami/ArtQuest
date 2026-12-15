@@ -59,6 +59,7 @@ Types d'achievement (pour le calcul de progression) : PROJECTS_COMPLETED, PROJEC
 ## Services et Voter
 - `MedalService` : calcule le score et attribue la médaille.
 - `TrophyDrawService` : tirage pondéré de la rareté, puis d'un trophée au hasard de cette rareté. `giveTrophy()` pour la fin d'un projet (poids selon la médaille), `pull()` pour un pull (retire `PULL_COST` = 30 points, poids fixes, lève `NotEnoughPointsException` si le solde ne suffit pas).
+- Commandes de triche (`src/Command/`, pour les tests et la démo) : `app:give-trophy <pseudo>` (`--rarity=`, `--trophy=` nom exact, `--revealed` ; passe par `TrophyDrawService::giveSpecificTrophy()` ou `drawTrophy()`) et `app:give-points <pseudo> <nombre>`.
 - `AchievementProgressService` : calcule la progression (valeur / objectif) de chaque achievement pour un user, et dit s'il est claimable. Le Claim ajoute les points de l'achievement au solde.
 - `ProjectVoter` : VIEW, EDIT, DELETE, COMPLETE ; seul le propriétaire, EDIT refusé si le projet est terminé.
 - Admin : `ROLE_ADMIN` pour le CRUD de Trophy, Achievement et Medal (`access_control` sur `/admin`).

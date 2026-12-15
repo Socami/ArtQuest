@@ -74,6 +74,42 @@ php bin/phpunit
 | `joe`   | `joe`        | Utilisateur avec 3 projets (terminé, en cours, prêt à terminer) et 30 points |
 | `admin` | `admin`      | Administrateur : accès à la zone Admin                                      |
 
+## Commandes utiles
+
+Deux commandes de triche servent à tester et à faire la démo sans terminer de projet. Elles affichent un tableau récapitulatif de ce qui a été donné.
+
+### Donner un trophée : `app:give-trophy`
+
+```bash
+php bin/console app:give-trophy <pseudo> [--rarity=RARETÉ | --trophy="NOM"] [--revealed]
+```
+
+| Option        | Effet                                                                                       |
+|---------------|---------------------------------------------------------------------------------------------|
+| _(aucune)_    | La rareté est tirée comme pour un pull (50 / 30 / 15 / 5 %), sans dépenser de points.       |
+| `--rarity=`   | Tire un trophée de cette rareté : `common`, `rare`, `epic` ou `legendary`.                  |
+| `--trophy=`   | Donne ce trophée précis, d'après son nom (MySQL ne tient compte ni des accents ni des majuscules). |
+| `--revealed`  | Le trophée est déjà révélé. Sans cette option, il arrive rouillé et se gratte depuis le profil. |
+
+`--rarity` et `--trophy` ne se combinent pas. Si l'admin a supprimé tous les trophées d'une rareté, la commande prévient et donne un trophée de la rareté inférieure.
+
+```bash
+php bin/console app:give-trophy joe --rarity=legendary
+php bin/console app:give-trophy joe --trophy="Plume du phénix" --revealed
+```
+
+### Ajouter des points : `app:give-points`
+
+```bash
+php bin/console app:give-points <pseudo> <nombre>
+```
+
+Ajoute des points (nombre entier positif) au solde de l'utilisateur et indique combien de pulls il peut faire, à 30 points le pull.
+
+```bash
+php bin/console app:give-points joe 90
+```
+
 ## Fonctionnalités
 
 ### Espace membre

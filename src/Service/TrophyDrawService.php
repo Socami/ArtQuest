@@ -66,6 +66,14 @@ final class TrophyDrawService
         return $this->createUserTrophy($user, $this->drawTrophy($this->drawPullRarity()));
     }
 
+    /**
+     * Creates and persists a hidden trophy chosen by the caller, without draw nor cost (cheat command app:give-trophy). The caller flushes.
+     */
+    public function giveSpecificTrophy(User $user, Trophy $trophy): UserTrophy
+    {
+        return $this->createUserTrophy($user, $trophy);
+    }
+
     public function drawTrophy(Rarity $rarity): Trophy
     {
         // When the admin has deleted every trophy of the drawn rarity, take the closest lower rarity, then any trophy.
