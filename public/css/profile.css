@@ -53,6 +53,7 @@
 }
 
 .showcase__slot {
+    position: relative;
     display: grid;
     place-items: center;
     width: clamp(4.5rem, 10vw, 6.5rem);
@@ -67,6 +68,28 @@
     background-color: transparent;
     color: var(--color-text-muted);
     font-size: var(--fs-small);
+}
+
+.showcase__remove {
+    position: absolute;
+    top: calc(-1 * var(--space-xs));
+    right: calc(-1 * var(--space-xs));
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: var(--color-surface-light);
+    color: var(--color-white);
+    font-size: 0.875rem;
+    line-height: 1;
+    opacity: 0;
+    transition: opacity var(--transition), background-color var(--transition);
+}
+
+/* Visible au clavier aussi, pas seulement à la souris */
+.showcase__slot:focus-within .showcase__remove {
+    opacity: 1;
 }
 
 /* ======= SECTIONS ======== */
@@ -264,6 +287,14 @@
 }
 
 /* ======= HOVER ======== */
+.showcase__slot:hover .showcase__remove {
+    opacity: 1;
+}
+
+.showcase__remove:hover {
+    background-color: var(--color-danger);
+}
+
 .trophy:not(.trophy--locked):hover {
     transform: translateY(-4px);
 }
@@ -300,5 +331,12 @@
 
     .trophies {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Écrans tactiles : pas de survol, le bouton reste visible */
+@media (hover: none) {
+    .showcase__remove {
+        opacity: 1;
     }
 }

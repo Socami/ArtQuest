@@ -155,8 +155,11 @@ final class ProfileController extends AbstractController
             throw $this->createAccessDeniedException('Tu ne possèdes pas ce trophée.');
         }
 
+        // The ✕ of the showcase sends action=remove: it only removes, even from a page that is no longer up to date.
+        $removeOnly = 'remove' === $request->request->getString('action');
+
         $showcased = $copies->filter(static fn ($ut): bool => $ut->isShowcased());
-        if (!$showcased->isEmpty()) {
+        if ($removeOnly || !$showcased->isEmpty()) {
             foreach ($showcased as $copy) {
                 $copy->setShowcased(false);
             }

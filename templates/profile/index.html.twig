@@ -43,7 +43,15 @@
             <ul class="showcase" aria-label="Trophées mis en avant">
                 {% for i in 0..(maxShowcase - 1) %}
                     {% if showcase[i] is defined %}
-                        <li class="showcase__slot"><img src="{{ asset('uploads/trophies/' ~ showcase[i].trophy.image) }}" alt="{{ showcase[i].trophy.name }}" title="{{ showcase[i].trophy.name }}"></li>
+                        {% set trophy = showcase[i].trophy %}
+                        <li class="showcase__slot">
+                            <img src="{{ asset('uploads/trophies/' ~ trophy.image) }}" alt="{{ trophy.name }}" title="{{ trophy.name }}">
+                            <form action="{{ path('app_profile_showcase', {id: trophy.id}) }}" method="post">
+                                <input type="hidden" name="_token" value="{{ csrf_token('showcase-' ~ trophy.id) }}">
+                                <input type="hidden" name="action" value="remove">
+                                <button type="submit" class="showcase__remove" title="Retirer de la vitrine" aria-label="Retirer {{ trophy.name }} de la vitrine">✕</button>
+                            </form>
+                        </li>
                     {% else %}
                         <li class="showcase__slot showcase__slot--empty">Vide</li>
                     {% endif %}
