@@ -101,7 +101,18 @@
     transition: opacity var(--transition);
 }
 
+/* Halo et plaque cachés sous la rouille : ils ne trahissent ni la rareté ni le titre avant la révélation */
+.scratch .trophy-display__glow,
+.scratch .trophy-display__plate {
+    visibility: hidden;
+}
+
 /* État révélé */
+.scratch.is-revealed .trophy-display__glow,
+.scratch.is-revealed .trophy-display__plate {
+    visibility: visible;
+}
+
 .scratch.is-revealed .scratch__canvas,
 .scratch.is-revealed .scratch__hint {
     opacity: 0;

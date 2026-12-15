@@ -1,0 +1,6 @@
+{# Trophy drawing with its title plate on top, coloured by rarity. Expects trophy (a Trophy). Needs css/trophy-display.css. #}
+<figure class="trophy-display trophy-display--{{ trophy.rarity.value }}">
+    <div class="trophy-display__glow" aria-hidden="true"></div>
+    <img class="trophy-display__img" src="{{ asset('uploads/trophies/' ~ trophy.image) }}" alt="{{ trophy.name }}">
+    <figcaption class="trophy-display__plate">{{ trophy.title }}</figcaption>
+</figure>

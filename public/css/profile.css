@@ -148,8 +148,16 @@
     transition: transform var(--transition), border-color var(--transition);
 }
 
-.trophy img {
+/* Image simple des trophées verrouillés ou rouillés (les trophées possédés utilisent trophy-display) */
+.trophy > img {
     width: 4.5rem;
+}
+
+/* Les cartes de la collection sont étroites : la plaque garde une taille lisible et reste affichée sur mobile */
+.trophy .trophy-display__plate {
+    display: block;
+    padding: max(0.2rem, 2.4cqi) max(0.4rem, 5cqi);
+    font-size: max(0.6875rem, 5.6cqi);
 }
 
 .trophy__name {

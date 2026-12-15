@@ -78,7 +78,7 @@ php bin/phpunit
 
 ### Espace membre
 - Inscription et connexion par pseudo et mot de passe (pas d'e-mail).
-- Modification du profil : pseudo (unique), avatar parmi 9 avatars prédéfinis, mot de passe (avec l'ancien mot de passe et une confirmation).
+- Modification du profil : pseudo (unique), avatar parmi 8 avatars dessinés à la main, mot de passe (avec l'ancien mot de passe et une confirmation).
 - Suppression du compte.
 
 ### Projets
@@ -92,6 +92,7 @@ php bin/phpunit
 - **Médaille** : calculée à la fin du projet selon le nombre de livrables et la durée du projet.
 - **Trophée** : tiré au sort côté serveur à la fin du projet, avec une rareté (commun, rare, épique, légendaire) qui dépend de la médaille obtenue.
 - **Grattage** : le trophée arrive « rouillé » et se révèle en le grattant.
+- **9 trophées** dessinés à la main : 3 communs, 3 rares, 2 épiques et 1 légendaire, chacun débloquant un titre.
 - **Achievements** : 16 objectifs (projets terminés, images livrées, médailles d'or, jours d'avance…) avec leur progression. Un achievement atteint se réclame (« Claim ») et rapporte 10, 25 ou 50 points.
 - **Pull** : 30 points pour tirer un trophée (50 % commun, 30 % rare, 15 % épique, 5 % légendaire).
 

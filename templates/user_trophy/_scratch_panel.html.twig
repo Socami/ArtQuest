@@ -7,7 +7,7 @@
          data-reveal-url="{{ path('app_user_trophy_reveal', {id: userTrophy.id}) }}"
          data-reveal-token="{{ csrf_token('reveal-trophy-' ~ userTrophy.id) }}">
         <div class="scratch__content">
-            <img src="{{ asset('uploads/trophies/' ~ trophy.image) }}" alt="{{ trophy.name }}">
+            {{ include('_partials/_trophy_display.html.twig') }}
         </div>
         <canvas class="scratch__canvas" id="scratch-canvas"></canvas>
         <p class="scratch__hint">Frotte pour nettoyer</p>

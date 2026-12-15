@@ -45,7 +45,7 @@ Règles :
 - Les doublons de trophées sont possibles (afficher « ×2 »).
 
 ## Entités (8)
-- **User** : pseudo (unique, identifiant de connexion), password (nullable pour Discord), avatar (nom de fichier parmi les 9 avatars prédéfinis `avatar-1.svg` à `avatar-9.svg` de `public/img/avatars/`, `avatar-1.svg` par défaut, validé par `User::AVATARS`), roles, discordId (nullable, bonus), points (solde, 0 par défaut). Relations : OneToMany Project, OneToMany UserTrophy, ManyToMany Achievement (achievements claimés), ManyToOne Trophy `displayedTitleTrophy` (nullable, le titre affiché).
+- **User** : pseudo (unique, identifiant de connexion), password (nullable pour Discord), avatar (nom de fichier parmi les 8 avatars dessinés par Joe, `avatar-1.png` à `avatar-8.png` de `public/img/avatars/`, `avatar-1.png` par défaut, validé par `User::AVATARS`), roles, discordId (nullable, bonus), points (solde, 0 par défaut). Relations : OneToMany Project, OneToMany UserTrophy, ManyToMany Achievement (achievements claimés), ManyToOne Trophy `displayedTitleTrophy` (nullable, le titre affiché).
 - **Project** : name, deadline (date), createdAt, completedAt (nullable). ManyToOne User (owner), ManyToOne Medal (nullable), OneToMany DeliverableCategory (cascade persist/remove, orphanRemoval).
 - **DeliverableCategory** : name, expectedCount (int ≥ 1). ManyToOne Project, OneToMany Deliverable (cascade remove).
 - **Deliverable** : imageFile (nom du fichier uploadé dans `public/uploads/`), uploadedAt. ManyToOne DeliverableCategory.
@@ -69,19 +69,21 @@ Types d'achievement (pour le calcul de progression) : PROJECTS_COMPLETED, PROJEC
   - 10 points : Premier coup de crayon (1 projet), Touche-à-tout (projet de 3 catégories ou plus), Minimaliste (2 livrables maximum), Mains actives (20 images au total), Pile à l'heure (avant la deadline).
   - 25 points : Ça devient une habitude (5 projets), Grand chantier (5 catégories ou plus), Série (10 livrables ou plus), En avance (7 jours ou plus avant), Marathon (30 jours ou plus), Doré (1 médaille d'or), Chanceux (révéler un épique ou un légendaire).
   - 50 points : Atelier en surchauffe (10 projets), Œuvre monumentale (25 livrables ou plus), Machine à créer (100 images au total), Collectionneur d'or (3 médailles d'or).
-- 10 trophées (image placeholder, Joe dessinera les vraies) :
-  - Commun : Crayon émoussé / Gribouilleur, Gomme fidèle / Perfectionniste, Tasse de café froid / Noctambule, Carnet de croquis / Esquisseur
-  - Rare : Pinceau d'argent / Coloriste, Palette arc-en-ciel / Maître des couleurs, Tablette lumineuse / Artiste numérique
-  - Épique : Chevalet de cristal / Virtuose, Muse endormie / Inspiré
-  - Légendaire : Plume du phénix / Légende vivante
+- 9 trophées dessinés par Joe (PNG transparents de 512 px de large dans `src/DataFixtures/images/trophies/`, copiés dans `public/uploads/trophies/` par les fixtures ; originaux hors du dépôt, dans `../trophees-originaux/`) :
+  - Commun : Crayon émoussé / Gribouilleur (`base_bronze`), Gomme fidèle / Perfectionniste (`base_silver`), Tasse de café froid / Noctambule (`base_gold`)
+  - Rare : Tablette lumineuse / Artiste numérique (`mid_bronze`), Pinceau d'argent / Coloriste (`mid_silver`), Palette arc-en-ciel / Maître des couleurs (`mid_gold`)
+  - Épique : Muse endormie / Inspiré (`legend_bronze`), Chevalet de cristal / Virtuose (`legend_silver`)
+  - Légendaire : Plume du phénix / Légende vivante (`legend_gold`)
 - Un admin (`admin` / `admin`, avatar 1) et un user de démo (`joe` / `joe`, avatar 4) avec 3 projets (un terminé) et 30 points, pour montrer un pull pendant la démo.
 
 ## Front
 Les pages HTML/CSS statiques sont dans `maquettes-html/`, à convertir en Twig (`base.html.twig` + un template par page) en gardant le CSS et le JS tels quels dans `public/css` et `public/js`.
 
-Pages : `index` (accueil visiteur et connecté), `connexion`, `inscription`, `projets`, `projet-nouveau` (formulaire avec CollectionType pour les catégories ; le JS ajoute et supprime les lignes), `projet` (galerie avec un carrousel par catégorie, upload), `projet-termine` (médaille + grattage), `profil`, `profil-modifier` (pas de maquette : reprend la carte des pages de connexion ; pseudo unique, avatar choisi dans une grille 3 × 3 entourée en orange, mot de passe avec l'ancien demandé et une confirmation), `admin` (une mise en page générique pour les 3 entités).
+Pages : `index` (accueil visiteur et connecté), `connexion`, `inscription`, `projets`, `projet-nouveau` (formulaire avec CollectionType pour les catégories ; le JS ajoute et supprime les lignes), `projet` (galerie avec un carrousel par catégorie, upload), `projet-termine` (médaille + grattage), `profil`, `profil-modifier` (pas de maquette : reprend la carte des pages de connexion ; pseudo unique, avatar choisi dans une grille 4 × 2, l'avatar sélectionné entouré en orange, mot de passe avec l'ancien demandé et une confirmation), `admin` (une mise en page générique pour les 3 entités).
 
-Les 9 avatars de `public/img/avatars/` sont temporaires : Joe les remplacera par ses dessins, en gardant les mêmes noms de fichiers.
+Composant trophée : `templates/_partials/_trophy_display.html.twig` (attend `trophy` : image, titre sur une plaque, rareté en halo) avec `public/css/trophy-display.css`. Il sert sur la page récompense et la page de grattage (halo et plaque cachés jusqu'à la révélation) et pour les trophées possédés de la collection du profil ; les trophées verrouillés ou rouillés restent une image grisée, sans plaque.
+
+Les 8 avatars de `public/img/avatars/` sont les dessins de Joe, réduits en PNG 256 × 256 px (14 à 30 Ko chacun) ; les originaux en 2048 px sont gardés hors du dépôt, dans `../avatars-originaux/`.
 
 **Règles CSS de Joe (à respecter)** : variables dans `variables.css`, reset dans `reset.css`, un fichier par page écrit dans l'ordre du HTML, découpé en sections avec un commentaire `/* ======= TITRE ======== */`, les `:hover` regroupés juste avant le responsive, le responsive tout à la fin.
 

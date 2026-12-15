@@ -25,23 +25,23 @@ class TrophyFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
+        // Name, title, rarity, drawing in images/trophies (Joe's names), reference.
         $trophies = [
-            ['Crayon émoussé', 'Gribouilleur', Rarity::Common, self::DULL_PENCIL],
-            ['Gomme fidèle', 'Perfectionniste', Rarity::Common, null],
-            ['Tasse de café froid', 'Noctambule', Rarity::Common, null],
-            ['Carnet de croquis', 'Esquisseur', Rarity::Common, null],
-            ['Pinceau d\'argent', 'Coloriste', Rarity::Rare, self::SILVER_BRUSH],
-            ['Palette arc-en-ciel', 'Maître des couleurs', Rarity::Rare, null],
-            ['Tablette lumineuse', 'Artiste numérique', Rarity::Rare, null],
-            ['Chevalet de cristal', 'Virtuose', Rarity::Epic, null],
-            ['Muse endormie', 'Inspiré', Rarity::Epic, null],
-            ['Plume du phénix', 'Légende vivante', Rarity::Legendary, null],
+            ['Crayon émoussé', 'Gribouilleur', Rarity::Common, 'base_bronze.png', self::DULL_PENCIL],
+            ['Gomme fidèle', 'Perfectionniste', Rarity::Common, 'base_silver.png', null],
+            ['Tasse de café froid', 'Noctambule', Rarity::Common, 'base_gold.png', null],
+            ['Tablette lumineuse', 'Artiste numérique', Rarity::Rare, 'mid_bronze.png', null],
+            ['Pinceau d\'argent', 'Coloriste', Rarity::Rare, 'mid_silver.png', self::SILVER_BRUSH],
+            ['Palette arc-en-ciel', 'Maître des couleurs', Rarity::Rare, 'mid_gold.png', null],
+            ['Muse endormie', 'Inspiré', Rarity::Epic, 'legend_bronze.png', null],
+            ['Chevalet de cristal', 'Virtuose', Rarity::Epic, 'legend_silver.png', null],
+            ['Plume du phénix', 'Légende vivante', Rarity::Legendary, 'legend_gold.png', null],
         ];
 
-        foreach ($trophies as [$name, $title, $rarity, $reference]) {
-            // Each trophy gets its own copy of the placeholder, so replacing one image in the admin keeps the others.
-            $fileName = $this->slugger->slug($name)->lower().'.svg';
-            $this->filesystem->copy(__DIR__.'/images/trophy.svg', $this->trophyDir.'/'.$fileName, true);
+        foreach ($trophies as [$name, $title, $rarity, $drawing, $reference]) {
+            // Each trophy gets its own copy of its drawing, so replacing one image in the admin keeps the others.
+            $fileName = $this->slugger->slug($name)->lower().'.png';
+            $this->filesystem->copy(__DIR__.'/images/trophies/'.$drawing, $this->trophyDir.'/'.$fileName, true);
 
             $trophy = (new Trophy())
                 ->setName($name)

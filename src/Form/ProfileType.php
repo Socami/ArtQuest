@@ -18,7 +18,7 @@ class ProfileType extends AbstractType
                 'label' => 'Pseudo',
                 'attr' => ['autocomplete' => 'username'],
             ])
-            // Radio buttons, shown as a 3 × 3 grid of images by profile/edit.html.twig.
+            // Radio buttons, shown as a 4 × 2 grid of images by profile/edit.html.twig.
             ->add('avatar', ChoiceType::class, [
                 'label' => 'Avatar',
                 'expanded' => true,
